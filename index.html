@@ -94,10 +94,6 @@
         <button type="submit" class="wf-btn w-full py-2.5 rounded-lg bg-[#14532d] hover:bg-[#166534] text-white font-bold text-sm cursor-pointer">تسجيل الدخول</button>
       </form>
 
-      <div class="pt-3 border-t border-slate-200">
-        <div class="text-[11px] font-bold text-slate-500 mb-2">حسابات العرض السريع (اضغط للتعبئة):</div>
-        <div id="demoUsersGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]"></div>
-      </div>
     </div>
   </div>
 
@@ -488,6 +484,7 @@
             </select>
           </div>
 
+          <div data-search-results="ctrlSearchInput">
           <!-- Mobile Cards (< md) -->
           <div class="md:hidden space-y-2.5">
             ${pageRows.map(g => {
@@ -548,6 +545,7 @@
             </table>
           </div>
           ${pagerHtml('ctrl', filtered.length, state.ctrlPage)}
+          </div>
         `;
       } else if (tab === 'mercy') {
         const borderline = state.grades.filter(g => (g.cw + g.final) >= 48 && (g.cw + g.final) < 50 && g.mercy === 0);
@@ -656,7 +654,7 @@
             </select>
           </div>
 
-          <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <div data-search-results="saSearchInput">
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">الاسم</th><th class="p-2">البرنامج / الفرقة</th><th class="p-2">التجنيد</th><th class="p-2">الكارنيه</th><th class="p-2">إجراءات</th></tr></thead>
@@ -675,6 +673,7 @@
             </table>
           </div>
           ${pagerHtml('sa', filtered.length, state.saPage)}
+          </div>
         `;
       } else if (tab === 'nominees') {
         body = `
@@ -780,6 +779,7 @@
         body = `
           ${state.isPublished ? `<div class="p-2 mb-3 rounded bg-amber-50 border border-amber-200 text-xs text-amber-900">النتيجة منشورة حالياً، لذلك تم قفل تعديل درجات أعمال السنة.</div>` : ''}
           <input id="facSearchInput" type="text" value="${state.facSearch}" placeholder="بحث باسم الطالب أو رقم الجلوس..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <div data-search-results="facSearchInput">
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2.5">الاسم</th><th class="p-2.5">رقم الجلوس</th><th class="p-2.5">أعمال السنة (الحد الأقصى 30)</th></tr></thead>
@@ -793,6 +793,7 @@
                 `).join('')}
               </tbody>
             </table>
+          </div>
           </div>
         `;
       } else {
@@ -832,6 +833,7 @@
             <button type="submit" class="wf-btn px-3 py-1.5 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">+ إصدار فاتورة</button>
           </form>
           <input id="finSearchInput" type="text" value="${state.finSearch}" placeholder="بحث برقم الفاتورة أو اسم الطالب..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <div data-search-results="finSearchInput">
           <div class="space-y-2 text-xs">
             ${state.invoices.filter(inv => !state.finSearch.trim() || inv.no.toLowerCase().includes(state.finSearch.toLowerCase()) || inv.student.includes(state.finSearch)).map(inv => `
               <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -839,6 +841,7 @@
                 <button id="btnToggleClearance" type="button" class="wf-btn px-3 py-1.5 rounded-lg font-bold text-white cursor-pointer ${state.financialCleared ? 'bg-emerald-600' : 'bg-[#166534]'}">${state.financialCleared ? '✓ إخلاء الطرف ساري' : 'تأكيد التحصيل وإخلاء الطرف'}</button>
               </div>
             `).join('')}
+          </div>
           </div>
         `;
       } else if (tab === 'fees') {
@@ -894,6 +897,7 @@
             <button type="submit" class="wf-btn px-3 py-1.5 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">+ تعيين موظف</button>
           </form>
           <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <div data-search-results="hrSearchInput">
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">الاسم</th><th class="p-2">القسم</th><th class="p-2">الراتب</th><th class="p-2">الحضور اليوم</th></tr></thead>
@@ -906,6 +910,7 @@
                 `).join('')}
               </tbody>
             </table>
+          </div>
           </div>
         `;
       } else if (tab === 'leaves') {
@@ -967,6 +972,7 @@
       if (tab === 'requests') {
         body = `
           <input id="advSearchInput" type="text" value="${state.advSearch}" placeholder="بحث باسم الطالب أو رقم الطلب..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <div data-search-results="advSearchInput">
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الطلب</th><th class="p-2">الطالب</th><th class="p-2">المعدل</th><th class="p-2">الساعات</th><th class="p-2">الإجراء</th></tr></thead>
@@ -981,6 +987,7 @@
                 `).join('')}
               </tbody>
             </table>
+          </div>
           </div>
         `;
       } else if (tab === 'sessions') {
@@ -1018,8 +1025,8 @@
       let body = '';
       if (tab === 'specs') {
         body = `
-          <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <input id="qaSearchInput" type="text" value="${state.qaSearch}" placeholder="بحث بكود المقرر أو اسمه..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <div data-search-results="qaSearchInput">
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">المقرر</th><th class="p-2">مطابقة المعايير</th><th class="p-2">الحالة</th></tr></thead>
@@ -1033,16 +1040,17 @@
               </tbody>
             </table>
           </div>
+          </div>
         `;
       } else if (tab === 'actions') {
         body = `
-          <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <input id="qaSearchInput" type="text" value="${state.qaSearch}" placeholder="بحث بكود المقرر أو اسمه..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <div data-search-results="qaSearchInput">
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">المقرر</th><th class="p-2">الإجراء</th><th class="p-2">الموعد</th><th class="p-2">الحالة</th></tr></thead>
               <tbody>
-                ${state.qaActions.map(q => `
+                ${state.qaActions.filter(q => !state.qaSearch.trim() || q.course.toLowerCase().includes(state.qaSearch.toLowerCase()) || q.desc.includes(state.qaSearch) || q.id.toLowerCase().includes(state.qaSearch.toLowerCase())).map(q => `
                   <tr class="border-b border-slate-100">
                     <td class="p-2 ltr font-bold">${q.id}</td><td class="p-2 ltr">${q.course}</td><td class="p-2">${q.desc}</td><td class="p-2 ltr">${q.due}</td>
                     <td class="p-2"><span class="px-2 py-0.5 rounded font-bold ${q.status === 'مكتمل' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${q.status}</span></td>
@@ -1050,6 +1058,7 @@
                 `).join('')}
               </tbody>
             </table>
+          </div>
           </div>
         `;
       } else {
@@ -1102,13 +1111,14 @@
       `;
     }
 
-    function bindEvents() {
-      document.querySelectorAll('.btn-subtab').forEach(b => {
+    function bindEvents(scope = document) {
+      const byId = id => scope === document ? document.getElementById(id) : scope.querySelector('#' + id);
+      scope.querySelectorAll('.btn-subtab').forEach(b => {
         b.addEventListener('click', () => { state.subTab[b.dataset.mod] = b.dataset.subtab; renderAll(); });
       });
 
       // Pagination buttons
-      document.querySelectorAll('.btn-page').forEach(b => {
+      scope.querySelectorAll('.btn-page').forEach(b => {
         b.addEventListener('click', () => {
           const delta = b.dataset.dir === 'next' ? 1 : -1;
           if (b.dataset.pager === 'ctrl') state.ctrlPage += delta;
@@ -1119,19 +1129,19 @@
 
       // Control search & filter
       const ctrlSearch = document.getElementById('ctrlSearchInput');
-      if (ctrlSearch) ctrlSearch.addEventListener('input', e => { state.ctrlSearch = e.target.value; state.ctrlPage = 1; renderAll(); });
-      const ctrlFilter = document.getElementById('ctrlFilterSelect');
+      if (ctrlSearch && !ctrlSearch.dataset.bound) { ctrlSearch.dataset.bound = '1'; ctrlSearch.addEventListener('input', e => { state.ctrlSearch = e.target.value; state.ctrlPage = 1; renderSearchResultsOnly('ctrlSearchInput'); }); }
+      const ctrlFilter = byId('ctrlFilterSelect');
       if (ctrlFilter) ctrlFilter.addEventListener('change', e => { state.ctrlFilter = e.target.value; state.ctrlPage = 1; renderAll(); });
 
       // Control actions
-      const btnGenSec = document.getElementById('btnGenSecrets');
+      const btnGenSec = byId('btnGenSecrets');
       if (btnGenSec) btnGenSec.addEventListener('click', () => {
         state.grades.forEach(g => g.secretNo = 'SEC-' + Math.floor(4000 + Math.random() * 5999));
         state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: 'إعادة توليد الأرقام السرية' });
         showToast('تم توليد أرقام سرية جديدة بنجاح', 'success'); renderAll();
       });
 
-      document.querySelectorAll('.grade-final-input').forEach(inp => {
+      scope.querySelectorAll('.grade-final-input').forEach(inp => {
         inp.addEventListener('change', () => {
           if (state.isPublished) {
             showToast('مرفوض: الدرجات مقفولة بعد النشر ولا تُعدّل إلا بتظلم معتمد', 'error');
@@ -1151,7 +1161,7 @@
         });
       });
 
-      const btnUnmask = document.getElementById('btnUnmask');
+      const btnUnmask = byId('btnUnmask');
       if (btnUnmask) btnUnmask.addEventListener('click', () => {
         if (!state.isUnmasked) {
           openConfirmModal('unmask', 'تأكيد فك الأرقام السرية', 'هل أنت متأكد من فك الأرقام السرية وإظهار أسماء الطلاب أمام الدرجات؟ سيتم توثيق هذا الإجراء في سجل التدقيق.');
@@ -1162,7 +1172,7 @@
         }
       });
 
-      const btnOpenModal = document.getElementById('btnOpenPublishModal');
+      const btnOpenModal = byId('btnOpenPublishModal');
       if (btnOpenModal) btnOpenModal.addEventListener('click', () => {
         if (state.isPublished) {
           openConfirmModal('unpublish', 'تأكيد إلغاء نشر النتيجة', 'هل أنت متأكد من إلغاء نشر النتيجة وإخفائها عن الطلاب لإعادة فتح الرصد؟');
@@ -1171,7 +1181,7 @@
         }
       });
 
-      const btnMercy = document.getElementById('btnApplyMercy');
+      const btnMercy = byId('btnApplyMercy');
       if (btnMercy) btnMercy.addEventListener('click', () => {
         let count = 0;
         state.grades.forEach(g => { const tot = g.cw + g.final; if (tot >= 48 && tot < 50 && g.mercy === 0) { g.mercy = 50 - tot; count++; } });
@@ -1182,7 +1192,7 @@
         renderAll();
       });
 
-      document.querySelectorAll('.btn-approve-appeal').forEach(b => {
+      scope.querySelectorAll('.btn-approve-appeal').forEach(b => {
         b.addEventListener('click', () => {
           const ap = state.appeals.find(x => x.id === b.dataset.appealId);
           ap.status = 'معتمد (+2)';
@@ -1199,11 +1209,11 @@
 
       // Student Affairs search & filter & CRUD
       const saSearch = document.getElementById('saSearchInput');
-      if (saSearch) saSearch.addEventListener('input', e => { state.saSearch = e.target.value; state.saPage = 1; renderAll(); });
-      const saProgF = document.getElementById('saProgramFilter');
+      if (saSearch && !saSearch.dataset.bound) { saSearch.dataset.bound = '1'; saSearch.addEventListener('input', e => { state.saSearch = e.target.value; state.saPage = 1; renderSearchResultsOnly('saSearchInput'); }); }
+      const saProgF = byId('saProgramFilter');
       if (saProgF) saProgF.addEventListener('change', e => { state.saProgramFilter = e.target.value; state.saPage = 1; renderAll(); });
 
-      const saForm = document.getElementById('saStudentForm');
+      const saForm = byId('saStudentForm');
       if (saForm) saForm.addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('saName').value.trim();
@@ -1226,12 +1236,12 @@
         }
         renderAll();
       });
-      const btnCancelEdit = document.getElementById('btnCancelEditStudent');
+      const btnCancelEdit = byId('btnCancelEditStudent');
       if (btnCancelEdit) btnCancelEdit.addEventListener('click', () => { state.editingStudentCode = null; renderAll(); });
-      document.querySelectorAll('.btn-edit-student').forEach(b => {
+      scope.querySelectorAll('.btn-edit-student').forEach(b => {
         b.addEventListener('click', () => { state.editingStudentCode = b.dataset.editCode; renderAll(); });
       });
-      document.querySelectorAll('.btn-issue-card').forEach(b => {
+      scope.querySelectorAll('.btn-issue-card').forEach(b => {
         b.addEventListener('click', () => {
           const st = state.students.find(s => s.code === b.dataset.cardCode);
           st.cardIssued = true;
@@ -1239,7 +1249,7 @@
           showToast(`تم إصدار الكارنيه للطالب ${st.name}`, 'success'); renderAll();
         });
       });
-      document.querySelectorAll('.btn-enroll-nom').forEach(b => {
+      scope.querySelectorAll('.btn-enroll-nom').forEach(b => {
         b.addEventListener('click', () => {
           const n = state.nominees.find(x => x.nomNo === b.dataset.nom);
           n.enrolled = true; n.code = '2026' + Math.floor(1000 + Math.random() * 8999);
@@ -1247,7 +1257,7 @@
           showToast(`تم قيد المرشح ${n.name} وإضافته لسجل الطلاب بكود ${n.code}`, 'success'); renderAll();
         });
       });
-      document.querySelectorAll('.btn-approve-sa-req').forEach(b => {
+      scope.querySelectorAll('.btn-approve-sa-req').forEach(b => {
         b.addEventListener('click', () => {
           const r = state.saRequests.find(x => x.id === b.dataset.saReq);
           if (r.type.includes('شهادة') && !state.financialCleared) { showToast('مرفوض: لا يمكن إصدار الشهادة قبل إخلاء الطرف المالي', 'error'); return; }
@@ -1258,7 +1268,7 @@
       });
 
       // Student Portal
-      document.querySelectorAll('.btn-reg-course').forEach(b => {
+      scope.querySelectorAll('.btn-reg-course').forEach(b => {
         b.addEventListener('click', () => {
           const c = state.coursesCatalog.find(x => x.code === b.dataset.regCode);
           if (!c.registered) {
@@ -1269,13 +1279,13 @@
           renderAll();
         });
       });
-      const btnAppeal = document.getElementById('btnStudentAppeal');
+      const btnAppeal = byId('btnStudentAppeal');
       if (btnAppeal) btnAppeal.addEventListener('click', () => {
         const id = 'APP-' + (101 + state.appeals.length);
         state.appeals.push({ id, student: 'أحمد غريب إسماعيل', course: 'CS301 - نظم قواعد البيانات', oldMark: state.grades[0].cw + state.grades[0].final, reason: 'طلب إعادة رصد ومراجعة', status: 'قيد المراجعة' });
         showToast('تم إرسال التظلم لقسم الكنترول', 'success'); renderAll();
       });
-      const btnStCert = document.getElementById('btnStudentCertReq');
+      const btnStCert = byId('btnStudentCertReq');
       if (btnStCert) btnStCert.addEventListener('click', () => {
         const id = 'CR-' + (400 + state.saRequests.length);
         state.saRequests.unshift({ id, student: 'أحمد غريب إسماعيل', type: 'شهادة قيد', details: 'طلب إلكتروني من بوابة الطالب', status: 'قيد المراجعة' });
@@ -1284,8 +1294,8 @@
 
       // Faculty
       const facSearch = document.getElementById('facSearchInput');
-      if (facSearch) facSearch.addEventListener('input', e => { state.facSearch = e.target.value; renderAll(); });
-      document.querySelectorAll('.cw-input').forEach(inp => {
+      if (facSearch && !facSearch.dataset.bound) { facSearch.dataset.bound = '1'; facSearch.addEventListener('input', e => { state.facSearch = e.target.value; renderSearchResultsOnly('facSearchInput'); }); }
+      scope.querySelectorAll('.cw-input').forEach(inp => {
         inp.addEventListener('change', () => {
           if (state.isPublished) { showToast('مرفوض: الدرجات مقفولة بعد النشر', 'error'); renderAll(); return; }
           const g = state.grades.find(x => x.id === Number(inp.dataset.cwId));
@@ -1297,96 +1307,106 @@
           showToast('تم حفظ درجة أعمال السنة وتوثيقها', 'success');
         });
       });
-      const facSpecForm = document.getElementById('facSpecForm');
+      const facSpecForm = byId('facSpecForm');
       if (facSpecForm) facSpecForm.addEventListener('submit', e => {
         e.preventDefault();
         state.courseSpecs.unshift({ code: document.getElementById('facCourseCode').value, title: document.getElementById('facCourseTitle').value, iloMatch: '98% متطابق مع NARS', status: 'قيد المراجعة' });
         showToast('تم رفع توصيف المقرر لوحدة الجودة بنجاح', 'success');
       });
 
-      const finSearch = document.getElementById('finSearchInput');
-      if (finSearch) finSearch.addEventListener('input', e => { state.finSearch = e.target.value; renderAll(); });
-      const hrSearch = document.getElementById('hrSearchInput');
-      if (hrSearch) hrSearch.addEventListener('input', e => { state.hrSearch = e.target.value; renderAll(); });
-      const advSearch = document.getElementById('advSearchInput');
-      if (advSearch) advSearch.addEventListener('input', e => { state.advSearch = e.target.value; renderAll(); });
-      const qaSearch = document.getElementById('qaSearchInput');
-      if (qaSearch) qaSearch.addEventListener('input', e => { state.qaSearch = e.target.value; renderAll(); });
+      [
+        ['finSearchInput', 'finSearch'],
+        ['hrSearchInput', 'hrSearch'],
+        ['advSearchInput', 'advSearch'],
+        ['qaSearchInput', 'qaSearch']
+      ].forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.bound) {
+          el.dataset.bound = '1';
+          el.addEventListener('input', e => { state[key] = e.target.value; renderSearchResultsOnly(id); });
+        }
+      });
 
       // Finance
-      const finForm = document.getElementById('finInvoiceForm');
+      const finForm = byId('finInvoiceForm');
       if (finForm) finForm.addEventListener('submit', e => {
         e.preventDefault();
         const no = 'INV-2026-0' + (state.invoices.length + 1);
         state.invoices.unshift({ no, student: document.getElementById('finStudent').value, amount: Number(document.getElementById('finAmount').value), bankRef: 'BNK-' + Math.floor(10000 + Math.random() * 89999) });
         showToast(`تم إصدار الفاتورة ${no}`, 'success'); renderAll();
       });
-      const btnClear = document.getElementById('btnToggleClearance');
+      const btnClear = byId('btnToggleClearance');
       if (btnClear) btnClear.addEventListener('click', () => {
         state.financialCleared = !state.financialCleared;
         showToast(state.financialCleared ? 'تم إصدار إخلاء الطرف المالي' : 'تم إلغاء إخلاء الطرف المالي', 'success'); renderAll();
       });
-      document.querySelectorAll('.btn-approve-ref').forEach(b => {
+      scope.querySelectorAll('.btn-approve-ref').forEach(b => {
         b.addEventListener('click', () => { const r = state.refunds.find(x => x.id === b.dataset.ref); r.status = 'معتمد ✓'; showToast('تم اعتماد طلب الاسترداد', 'success'); renderAll(); });
       });
 
       // HR
-      const hrForm = document.getElementById('hrAddForm');
+      const hrForm = byId('hrAddForm');
       if (hrForm) hrForm.addEventListener('submit', e => {
         e.preventDefault();
         const code = 'EMP-' + (101 + state.employees.length);
         state.employees.push({ code, name: document.getElementById('hrName').value, dept: document.getElementById('hrDept').value, role: 'موظف', salary: Number(document.getElementById('hrSal').value), present: true });
         showToast(`تم تعيين الموظف بكود ${code}`, 'success'); renderAll();
       });
-      document.querySelectorAll('.btn-toggle-att').forEach(b => {
+      scope.querySelectorAll('.btn-toggle-att').forEach(b => {
         b.addEventListener('click', () => { const emp = state.employees.find(x => x.code === b.dataset.att); emp.present = !emp.present; renderAll(); });
       });
-      document.querySelectorAll('.btn-approve-lv').forEach(b => {
+      scope.querySelectorAll('.btn-approve-lv').forEach(b => {
         b.addEventListener('click', () => { const l = state.leaveRequests.find(x => x.id === b.dataset.lv); l.status = 'معتمد'; showToast('تم اعتماد الإجازة', 'success'); renderAll(); });
       });
-      const btnPay = document.getElementById('btnSendPayroll');
+      const btnPay = byId('btnSendPayroll');
       if (btnPay) btnPay.addEventListener('click', () => { state.payrollSentToFinance = true; showToast('تم إرسال كشف الرواتب للإدارة المالية', 'success'); renderAll(); });
-      document.querySelectorAll('.btn-issue-hrcert').forEach(b => {
+      scope.querySelectorAll('.btn-issue-hrcert').forEach(b => {
         b.addEventListener('click', () => { const c = state.hrCerts.find(x => x.id === b.dataset.hrcert); c.status = 'صادرة ✓'; showToast('تم إصدار الشهادة', 'success'); renderAll(); });
       });
 
       // Advising
-      document.querySelectorAll('.btn-approve-adv').forEach(b => {
+      scope.querySelectorAll('.btn-approve-adv').forEach(b => {
         b.addEventListener('click', () => { const r = state.advisingRequests.find(x => x.id === b.dataset.adv); r.status = 'معتمد من المرشد ✓'; showToast('تم اعتماد طلب التسجيل', 'success'); renderAll(); });
       });
-      const btnWarn = document.getElementById('btnIssueWarn');
+      const btnWarn = byId('btnIssueWarn');
       if (btnWarn) btnWarn.addEventListener('click', () => {
         state.advisingSessions.unshift({ date: 'اليوم', student: 'عمر خالد حسن', notes: 'إصدار إنذار أكاديمي رسمي لانخفاض المعدل التراكمي' });
         showToast('تم إصدار الإنذار الأكاديمي وتسجيله', 'warn'); renderAll();
       });
-      document.querySelectorAll('.btn-approve-grad').forEach(b => {
+      scope.querySelectorAll('.btn-approve-grad').forEach(b => {
         b.addEventListener('click', () => { state.gradAudits[Number(b.dataset.grad)].eligible = true; showToast('تم اعتماد أهلية التخرج', 'success'); renderAll(); });
       });
 
       // QA
-      document.querySelectorAll('.btn-approve-spec').forEach(b => {
+      scope.querySelectorAll('.btn-approve-spec').forEach(b => {
         b.addEventListener('click', () => { const c = state.courseSpecs.find(x => x.code === b.dataset.spec); c.status = 'معتمد ✓'; showToast('تم اعتماد توصيف المقرر', 'success'); renderAll(); });
       });
-      const btnSSR = document.getElementById('btnApproveSSR');
+      const btnSSR = byId('btnApproveSSR');
       if (btnSSR) btnSSR.addEventListener('click', () => { state.ssrStatus = 'معتمد ومرفوع لهيئة NAQAAE ✓'; showToast('تم اعتماد تقرير الدراسة الذاتية ورفعه', 'success'); renderAll(); });
     }
 
-    function renderDemoUsers() {
-      const grid = document.getElementById('demoUsersGrid');
-      grid.innerHTML = USERS_DB.map(u => `
-        <button type="button" data-demo-user="${u.username}" class="btn-demo-fill p-1.5 rounded border border-slate-200 hover:bg-emerald-50 text-right cursor-pointer">
-          <div class="font-bold text-[#14532d] ltr">${u.username} / ${u.password}</div>
-          <div class="text-[10px] text-slate-500 truncate">${u.roleName}</div>
-        </button>
-      `).join('');
-      grid.querySelectorAll('.btn-demo-fill').forEach(b => {
-        b.addEventListener('click', () => {
-          const u = USERS_DB.find(x => x.username === b.dataset.demoUser);
-          document.getElementById('loginUsername').value = u.username;
-          document.getElementById('loginPassword').value = u.password;
-          document.getElementById('loginError').classList.add('hidden');
-        });
-      });
+    function renderSearchResultsOnly(inputId) {
+      const map = {
+        control: renderControl,
+        affairs: renderAffairs,
+        student: renderStudent,
+        faculty: renderFaculty,
+        finance: renderFinance,
+        hr: renderHR,
+        advising: renderAdvising,
+        qa: renderQA,
+        design: renderDesignSystem
+      };
+      const tmp = document.createElement('div');
+      tmp.innerHTML = (map[state.activeModule] || renderControl)();
+      const fresh = tmp.querySelector(`[data-search-results="${inputId}"]`);
+      const live = document.querySelector(`[data-search-results="${inputId}"]`);
+      if (fresh && live) {
+        live.innerHTML = fresh.innerHTML;
+        bindEvents(live);
+      } else {
+        renderAll();
+      }
     }
 
     function renderAll() {
@@ -1401,7 +1421,6 @@
         badgeBox.classList.add('hidden');
         badgeBox.classList.remove('flex');
         mobileMenuBtn.classList.add('hidden');
-        renderDemoUsers();
         return;
       }
 
