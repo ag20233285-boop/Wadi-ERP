@@ -649,6 +649,47 @@
             </table>
           </div>
         `;
+      } else if (tab === 'halls') {
+        body = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <div class="text-xs font-bold text-[#14532d] mb-2">القاعات واللجان الامتحانية (Exam Hall)</div>
+              <div class="space-y-2 text-xs">
+                ${state.examHalls.map(h => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                    <div><strong>${h.name}</strong> · ${h.building}</div>
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">السعة: ${h.capacity} طالب</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-[#14532d] mb-2">جدول الامتحانات (Exam Schedule)</div>
+              <div class="space-y-2 text-xs">
+                ${state.examSchedule.map(ex => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                    <div><strong class="ltr">${ex.code}</strong> — ${ex.title}<div class="text-slate-500 ltr">${ex.date} · ${ex.time} (${ex.duration} د)</div></div>
+                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">${ex.hall}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="text-xs font-bold text-[#14532d] mb-2">توزيع أرقام الجلوس على اللجان (Seat Assignment)</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse text-xs">
+              <thead><tr class="bg-[#14532d] text-white"><th class="p-2">رقم الجلوس</th><th class="p-2">كود الطالب</th><th class="p-2">الاسم</th><th class="p-2">اللجنة</th><th class="p-2">المقعد</th></tr></thead>
+              <tbody>
+                ${state.seatAssignments.map(sa => `
+                  <tr class="border-b border-slate-100">
+                    <td class="p-2 ltr font-bold text-[#14532d]">${sa.seatNo}</td><td class="p-2 ltr">${sa.studentCode}</td>
+                    <td class="p-2 font-semibold">${sa.name}</td><td class="p-2">${sa.hall}</td><td class="p-2">${sa.row}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
       } else {
         body = `<ul class="space-y-2 text-xs">${state.auditLog.map(l => `<li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-1.5"><span><strong>${l.staff}:</strong> ${l.action}</span><span dir="ltr" class="ltr text-[11px] text-slate-400 whitespace-nowrap shrink-0">${l.time}</span></li>`).join('')}</ul>`;
       }
@@ -781,6 +822,42 @@
                 `).join('')}
               </tbody>
             </table>
+          </div>
+        `;
+      } else if (tab === 'docs') {
+        body = `
+          <div class="mb-4">
+            <div class="text-xs font-bold text-[#14532d] mb-2">مسوغات ومستندات التقديم (Document Type & Student Document)</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse text-xs">
+                <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الطالب</th><th class="p-2">نوع المستند</th><th class="p-2">إلزامي</th><th class="p-2">التوثيق</th></tr></thead>
+                <tbody>
+                  ${state.studentDocs.map(d => `
+                    <tr class="border-b border-slate-100">
+                      <td class="p-2 font-semibold">${d.studentName} <span class="ltr text-slate-400">(${d.studentCode})</span></td>
+                      <td class="p-2">${d.docType}</td>
+                      <td class="p-2">${d.mandatory ? 'إلزامي' : 'اختياري'}</td>
+                      <td class="p-2">${d.verified ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">موثق (${d.verifiedAt})</span>` : `<button type="button" data-doc-id="${d.id}" class="btn-verify-doc px-2.5 py-1 rounded bg-[#166534] text-white font-bold cursor-pointer">توثيق المستند</button>`}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-[#14532d] mb-2">بيانات أولياء الأمور (Guardian)</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse text-xs">
+                <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الطالب</th><th class="p-2">ولي الأمر</th><th class="p-2">صلة القرابة</th><th class="p-2">الهاتف</th></tr></thead>
+                <tbody>
+                  ${state.guardians.map(g => `
+                    <tr class="border-b border-slate-100">
+                      <td class="p-2 font-semibold">${g.studentName}</td><td class="p-2">${g.name}</td><td class="p-2">${g.relation}</td><td class="p-2 ltr">${g.phone}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         `;
       } else {
@@ -1051,6 +1128,49 @@
           <div class="pt-3 border-t border-slate-200 flex justify-between items-center text-xs">
             <span>كشف رواتب شهر نوفمبر 2026 (${state.employees.length} موظفين)</span>
             <button id="btnSendPayroll" type="button" class="wf-btn px-3 py-1.5 rounded-lg font-bold text-white cursor-pointer ${state.payrollSentToFinance ? 'bg-emerald-700' : 'bg-[#166534]'}">${state.payrollSentToFinance ? '✓ تم الإرسال للمالية' : 'إرسال كشف الرواتب للمالية'}</button>
+          </div>
+        `;
+      } else if (tab === 'recruitment') {
+        body = `
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">الوظائف الشاغرة (Job Vacancy)</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                ${state.jobVacancies.map(v => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                    <div><strong>${v.title}</strong><div class="text-slate-500 ltr">إغلاق التقديم: ${v.closing}</div></div>
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${v.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">المتقدمون للوظائف (Applicant & Application)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead><tr class="bg-[#14532d] text-white"><th class="p-2">المتقدم</th><th class="p-2">الوظيفة</th><th class="p-2">درجة المقابلة</th><th class="p-2">الإجراء</th></tr></thead>
+                  <tbody>
+                    ${state.jobApplicants.map(a => `
+                      <tr class="border-b border-slate-100">
+                        <td class="p-2 font-semibold">${a.name}</td><td class="p-2">${a.vacancy}</td><td class="p-2 font-bold">${a.score}/100</td>
+                        <td class="p-2">${a.status === 'تم التعيين' ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">تم التعيين ✓</span>' : `<button type="button" data-hire-app="${a.id}" class="btn-hire-app px-2.5 py-1 rounded bg-[#166534] text-white font-bold cursor-pointer">قبول وتعيين</button>`}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">مستندات الموظفين (Employee Document)</div>
+              <div class="space-y-2">
+                ${state.empDocs.map(d => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                    <span><strong>${d.empName}</strong> (${d.empCode}) — ${d.docType}</span>
+                    ${d.verified ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">موثق ✓</span>' : `<button type="button" data-empdoc="${d.empCode}" class="btn-verify-empdoc px-2.5 py-1 rounded bg-amber-600 text-white font-bold cursor-pointer">اعتماد المستند</button>`}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
           </div>
         `;
       } else {
