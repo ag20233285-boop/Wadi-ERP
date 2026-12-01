@@ -172,6 +172,7 @@
       hrSearch: '',
       advSearch: '',
       qaSearch: '',
+      facSearch: '',
       pendingAction: null,
       pageSize: 4,
 
@@ -580,7 +581,7 @@
           </div>
         `;
       } else {
-        body = `<ul class="space-y-2 text-xs">${state.auditLog.map(l => `<li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between"><span><strong>${l.staff}:</strong> ${l.action}</span><span class="text-slate-400">${l.time}</span></li>`).join('')}</ul>`;
+        body = `<ul class="space-y-2 text-xs">${state.auditLog.map(l => `<li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-1.5"><span><strong>${l.staff}:</strong> ${l.action}</span><span dir="ltr" class="ltr text-[11px] text-slate-400 whitespace-nowrap shrink-0">${l.time}</span></li>`).join('')}</ul>`;
       }
 
       return `
@@ -712,7 +713,7 @@
           </div>
         `;
       } else {
-        body = `<ul class="space-y-2 text-xs">${state.saChangeLog.map(l => `<li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between"><span><strong>${l.user} (${l.field}):</strong> ${l.detail}</span><span class="text-slate-400">${l.time}</span></li>`).join('')}</ul>`;
+        body = `<ul class="space-y-2 text-xs">${state.saChangeLog.map(l => `<li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-1.5"><span><strong>${l.user} (${l.field}):</strong> ${l.detail}</span><span dir="ltr" class="ltr text-[11px] text-slate-400 whitespace-nowrap shrink-0">${l.time}</span></li>`).join('')}</ul>`;
       }
 
       return `
@@ -778,11 +779,12 @@
       if (tab === 'coursework') {
         body = `
           ${state.isPublished ? `<div class="p-2 mb-3 rounded bg-amber-50 border border-amber-200 text-xs text-amber-900">النتيجة منشورة حالياً، لذلك تم قفل تعديل درجات أعمال السنة.</div>` : ''}
+          <input id="facSearchInput" type="text" value="${state.facSearch}" placeholder="بحث باسم الطالب أو رقم الجلوس..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2.5">الاسم</th><th class="p-2.5">رقم الجلوس</th><th class="p-2.5">أعمال السنة (الحد الأقصى 30)</th></tr></thead>
               <tbody>
-                ${state.grades.map(g => `
+                ${state.grades.filter(g => !state.facSearch.trim() || g.name.includes(state.facSearch) || g.seatNo.includes(state.facSearch)).map(g => `
                   <tr class="border-b border-slate-100">
                     <td class="p-2.5 font-semibold">${g.name}</td>
                     <td class="p-2.5 ltr">${g.seatNo}</td>
@@ -1281,6 +1283,8 @@
       });
 
       // Faculty
+      const facSearch = document.getElementById('facSearchInput');
+      if (facSearch) facSearch.addEventListener('input', e => { state.facSearch = e.target.value; renderAll(); });
       document.querySelectorAll('.cw-input').forEach(inp => {
         inp.addEventListener('change', () => {
           if (state.isPublished) { showToast('مرفوض: الدرجات مقفولة بعد النشر', 'error'); renderAll(); return; }
