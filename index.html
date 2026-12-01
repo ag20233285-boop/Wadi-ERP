@@ -291,6 +291,76 @@
         { title: 'استبيان تقييم مقرر IS202', responses: 128, satisfaction: '88%' },
         { title: 'استبيان جودة الخدمات والمعامل', responses: 210, satisfaction: '86%' },
       ],
+      examHalls: [
+        { id: 1, name: 'مدرج أ', building: 'المبنى الرئيسي', capacity: 120 },
+        { id: 2, name: 'معمل 3', building: 'مبنى الحاسبات', capacity: 45 },
+        { id: 3, name: 'قاعة 204', building: 'المبنى الأكاديمي', capacity: 60 },
+      ],
+      examSchedule: [
+        { code: 'CS301', title: 'قواعد البيانات المتقدمة', date: '2026-01-12', time: '09:30', duration: 120, hall: 'مدرج أ' },
+        { code: 'IS202', title: 'تحليل وتصميم النظم', date: '2026-01-15', time: '12:00', duration: 120, hall: 'قاعة 204' },
+        { code: 'CS405', title: 'هندسة البرمجيات', date: '2026-01-18', time: '09:30', duration: 120, hall: 'معمل 3' },
+      ],
+      seatAssignments: [
+        { seatNo: '40101', studentCode: '20220101', name: 'أحمد غريب إسماعيل', hall: 'مدرج أ', row: 'صف 1 - مقعد 1' },
+        { seatNo: '40102', studentCode: '20220102', name: 'مريم طارق محمود', hall: 'مدرج أ', row: 'صف 1 - مقعد 2' },
+        { seatNo: '40103', studentCode: '20220103', name: 'يوسف خالد حسن', hall: 'مدرج أ', row: 'صف 1 - مقعد 3' },
+        { seatNo: '40104', studentCode: '20220104', name: 'نورهان عادل سعد', hall: 'قاعة 204', row: 'صف 2 - مقعد 1' },
+      ],
+      guardians: [
+        { studentCode: '20220101', studentName: 'أحمد غريب إسماعيل', name: 'غريب إسماعيل محمد', relation: 'الأب', phone: '01001122334' },
+        { studentCode: '20220102', studentName: 'مريم طارق محمود', name: 'طارق محمود علي', relation: 'الأب', phone: '01122334455' },
+        { studentCode: '20220103', studentName: 'يوسف خالد حسن', name: 'سهام عبد الله', relation: 'الأم', phone: '01233445566' },
+      ],
+      studentDocs: [
+        { id: 1, studentCode: '20220101', studentName: 'أحمد غريب إسماعيل', docType: 'أصل شهادة الثانوية العامة', mandatory: true, verified: true, verifiedAt: '2022-09-14' },
+        { id: 2, studentCode: '20220101', studentName: 'أحمد غريب إسماعيل', docType: 'نموذج 2 جند', mandatory: true, verified: true, verifiedAt: '2022-09-15' },
+        { id: 3, studentCode: '20220102', studentName: 'مريم طارق محمود', docType: 'شهادة الميلاد المميكنة', mandatory: true, verified: false, verifiedAt: '-' },
+        { id: 4, studentCode: '20220103', studentName: 'يوسف خالد حسن', docType: 'صورة البطاقة الشخصية', mandatory: true, verified: false, verifiedAt: '-' },
+      ],
+      scholarships: [
+        { id: 'SCH-01', name: 'منحة أوائل الثانوية العامة', discount: '50%', student: 'مريم طارق محمود', status: 'معتمدة' },
+        { id: 'SCH-02', name: 'منحة التفوق الرياضي', discount: '25%', student: 'يوسف خالد حسن', status: 'قيد المراجعة' },
+      ],
+      installments: [
+        { id: 'INST-101', invoiceNo: 'INV-2026-881', seq: 'القسط 1 / 2', due: '2025-10-15', amount: 6250, status: 'مدفوع' },
+        { id: 'INST-102', invoiceNo: 'INV-2026-881', seq: 'القسط 2 / 2', due: '2026-02-15', amount: 6250, status: 'مستحق' },
+        { id: 'INST-103', invoiceNo: 'INV-2026-882', seq: 'القسط 1 / 2', due: '2025-10-15', amount: 4600, status: 'مدفوع' },
+      ],
+      financialReports: [
+        { id: 'FIN-REP-01', type: 'تقرير إيرادات ومصروفات الترم الأول', period: '2025-09 إلى 2026-01', revenue: 1850000, expenses: 940000, status: 'معتمد' },
+      ],
+      jobVacancies: [
+        { id: 'VAC-01', title: 'معيد نظم معلومات', opened: '2026-10-01', closing: '2026-12-15', status: 'مفتوح' },
+        { id: 'VAC-02', title: 'أخصائي شؤون طلاب', opened: '2026-10-10', closing: '2026-12-20', status: 'مفتوح' },
+      ],
+      jobApplicants: [
+        { id: 'APP-01', name: 'محمود سامي فتحي', vacancy: 'معيد نظم معلومات', dept: 'نظم المعلومات', score: 92, status: 'مؤهل للمقابلة' },
+        { id: 'APP-02', name: 'دينا أشرف نبيل', vacancy: 'أخصائي شؤون طلاب', dept: 'شؤون الطلاب', score: 87, status: 'قيد المراجعة' },
+      ],
+      empDocs: [
+        { empCode: 'EMP-101', empName: 'د. محمد عبد الرحمن', docType: 'مسوغات التعيين والدكتوراه', verified: true },
+        { empCode: 'EMP-102', empName: 'أ. سارة محمود', docType: 'صحيفة الحالة الجنائية', verified: false },
+      ],
+      studyPlanCourses: [
+        { term: 1, code: 'CS101', title: 'مقدمة في علوم الحاسب', hours: 3, type: 'إجباري', prereq: 'لا يوجد' },
+        { term: 3, code: 'IS202', title: 'تحليل وتصميم النظم', hours: 3, type: 'إجباري', prereq: 'CS101 (تقدير D على الأقل)' },
+        { term: 5, code: 'CS301', title: 'قواعد البيانات المتقدمة', hours: 3, type: 'إجباري', prereq: 'IS202 (تقدير C على الأقل)' },
+        { term: 7, code: 'CS405', title: 'هندسة البرمجيات', hours: 3, type: 'اختياري', prereq: 'CS301 (تقدير D على الأقل)' },
+      ],
+      creditRules: [
+        { standing: 'إنذار أكاديمي (GPA < 2.00)', minHours: 9, maxHours: 12 },
+        { standing: 'جيد (GPA 2.00 - 2.99)', minHours: 12, maxHours: 18 },
+        { standing: 'امتياز / جيد جداً (GPA >= 3.00)', minHours: 12, maxHours: 21 },
+      ],
+      courseReports: [
+        { code: 'CS301', title: 'قواعد البيانات المتقدمة', passRate: '89.5%', avgGrade: '76.4', strengths: 'التطبيق العملي بالمشروع', weaknesses: 'أسئلة التطبيع تحتاج أمثلة أكثر' },
+        { code: 'IS202', title: 'تحليل وتصميم النظم', passRate: '92.0%', avgGrade: '79.1', strengths: 'إتقان رسم الـ DFD و ERD', weaknesses: 'ضيق وقت المراجعة النهائية' },
+      ],
+      qaComplaints: [
+        { id: 'CMP-11', category: 'معامل الحاسب', desc: 'بطء بعض الأجهزة في معمل 3 أثناء التدريب العملي', date: '2026-11-22', status: 'مفتوحة', resolution: '-' },
+        { id: 'CMP-12', category: 'جداول المحاضرات', desc: 'تعارض توقيت سكشن CS301 مع مقرر اختياري', date: '2026-11-25', status: 'تم الحل', resolution: 'تم نقل السكشن للفترة الثالثة' },
+      ],
       ssrStatus: 'مسودة قيد المراجعة',
     };
 
@@ -422,6 +492,7 @@
         { id: 'grading', label: 'رصد الدرجات (سري)' },
         { id: 'mercy', label: 'قواعد الرأفة والـ GPA' },
         { id: 'appeals', label: `التظلمات (${state.appeals.length})` },
+        { id: 'halls', label: `اللجان وجدول الامتحانات (${state.examHalls.length})` },
         { id: 'audit', label: `سجل التدقيق (${state.auditLog.length})` },
       ];
 
@@ -600,6 +671,7 @@
         { id: 'students', label: `إدارة الطلاب (${state.students.length})` },
         { id: 'nominees', label: `دفعة التنسيق (${state.nominees.length})` },
         { id: 'requests', label: `الشهادات والتحويل (${state.saRequests.length})` },
+        { id: 'docs', label: `المسوغات وأولياء الأمور (${state.studentDocs.length})` },
         { id: 'changelog', label: `سجل التعديلات (${state.saChangeLog.length})` },
       ];
 
@@ -822,6 +894,7 @@
       const tabs = [
         { id: 'invoices', label: `الفواتير والتحصيل (${state.invoices.length})` },
         { id: 'fees', label: 'هياكل الرسوم والتقسيط والاسترداد' },
+        { id: 'scholarships', label: `المنح والتقسيط والتقارير (${state.installments.length})` },
         { id: 'expenses', label: `المصروفات والرواتب (${state.expenses.length})` },
       ];
       let body = '';
@@ -859,6 +932,52 @@
             `).join('')}
           </div>
         `;
+      } else if (tab === 'scholarships') {
+        body = `
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">المنح والخصومات (Scholarship & Student Scholarship)</div>
+              <div class="space-y-2">
+                ${state.scholarships.map(s => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                    <span><strong>${s.name}</strong> (${s.discount}) — الطالب: ${s.student}</span>
+                    ${s.status === 'قيد المراجعة' ? `<button type="button" data-sch="${s.id}" class="btn-approve-sch px-2.5 py-1 rounded bg-[#166534] text-white font-bold cursor-pointer">اعتماد المنحة</button>` : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${s.status}</span>`}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">خطط التقسيط والأقساط (Installment Plan & Installment)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الفاتورة</th><th class="p-2">القسط</th><th class="p-2">الاستحقاق</th><th class="p-2">المبلغ</th><th class="p-2">الحالة</th></tr></thead>
+                  <tbody>
+                    ${state.installments.map(inst => `
+                      <tr class="border-b border-slate-100">
+                        <td class="p-2 ltr font-bold">${inst.invoiceNo}</td><td class="p-2">${inst.seq}</td><td class="p-2 ltr">${inst.due}</td><td class="p-2 font-bold">${inst.amount} ج.م</td>
+                        <td class="p-2">${inst.status === 'مستحق' ? `<button type="button" data-inst="${inst.id}" class="btn-pay-inst px-2.5 py-1 rounded bg-amber-600 text-white font-bold cursor-pointer">تحصيل القسط</button>` : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${inst.status} ✓</span>`}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-bold text-[#14532d]">التقارير المالية (Financial Report)</span>
+                <button id="btnGenFinRep" type="button" class="wf-btn px-3 py-1 rounded bg-[#14532d] text-white font-bold cursor-pointer">+ إصدار تقرير مالي</button>
+              </div>
+              <div class="space-y-2">
+                ${state.financialReports.map(r => `
+                  <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex flex-wrap justify-between items-center gap-2">
+                    <div><strong>${r.type}</strong> (<span class="ltr">${r.period}</span>)</div>
+                    <div>إيرادات: <strong class="text-emerald-700">${r.revenue.toLocaleString()}</strong> · مصروفات: <strong class="text-rose-700">${r.expenses.toLocaleString()}</strong> ج.م</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
       } else {
         body = `
           <div class="p-3 rounded-lg border border-slate-200 flex justify-between items-center text-xs mb-3">
@@ -885,6 +1004,7 @@
       const tabs = [
         { id: 'employees', label: `الموظفون والحضور (${state.employees.length})` },
         { id: 'leaves', label: `الإجازات والرواتب (${state.leaveRequests.length})` },
+        { id: 'recruitment', label: `التوظيف والمستندات (${state.jobApplicants.length})` },
         { id: 'evals', label: 'تقييم الأداء وشهادات الخبرة' },
       ];
       let body = '';
@@ -966,6 +1086,7 @@
       const tabs = [
         { id: 'requests', label: `اعتماد طلبات التسجيل (${state.advisingRequests.length})` },
         { id: 'sessions', label: `جلسات الإرشاد والإنذارات (${state.advisingSessions.length})` },
+        { id: 'plan', label: `الخطة الدراسية وقواعد الساعات (${state.studyPlanCourses.length})` },
         { id: 'grad', label: `فحص أهلية التخرج (${state.gradAudits.length})` },
       ];
       let body = '';
@@ -998,6 +1119,38 @@
           </div>
           <ul class="space-y-2 text-xs">${state.advisingSessions.map(s => `<li class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>${s.student} (${s.date}):</strong> ${s.notes}</li>`).join('')}</ul>
         `;
+      } else if (tab === 'plan') {
+        body = `
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">الخطة الدراسية والمتطلبات السابقة (Study Plan, Plan Course & Prerequisite)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الفصل المقترح</th><th class="p-2">الكود</th><th class="p-2">المقرر</th><th class="p-2">الساعات</th><th class="p-2">النوع</th><th class="p-2">المتطلب السابق (Prerequisite)</th></tr></thead>
+                  <tbody>
+                    ${state.studyPlanCourses.map(c => `
+                      <tr class="border-b border-slate-100">
+                        <td class="p-2">فصل ${c.term}</td><td class="p-2 ltr font-bold">${c.code}</td><td class="p-2 font-semibold">${c.title}</td>
+                        <td class="p-2">${c.hours}</td><td class="p-2">${c.type}</td><td class="p-2 text-slate-600">${c.prereq}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">قواعد الساعات المعتمدة حسب المعدل (Credit Rule)</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                ${state.creditRules.map(r => `
+                  <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <div class="font-bold text-[#14532d]">${r.standing}</div>
+                    <div class="text-slate-700 mt-1">الحد الأدنى: <strong>${r.minHours}</strong> · الأقصى: <strong>${r.maxHours}</strong> ساعة</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
       } else {
         body = `<div class="space-y-2">${state.gradAudits.map((g, idx) => `
           <div class="p-3 rounded-lg border border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
@@ -1020,6 +1173,7 @@
       const tabs = [
         { id: 'specs', label: `توصيف المقررات (${state.courseSpecs.length})` },
         { id: 'actions', label: `الإجراءات التصحيحية (${state.qaActions.length})` },
+        { id: 'reports', label: `تقارير المقررات والشكاوى (${state.courseReports.length + state.qaComplaints.length})` },
         { id: 'surveys', label: `الاستبيانات والدراسة الذاتية (${state.qaSurveys.length})` },
       ];
       let body = '';
@@ -1059,6 +1213,39 @@
               </tbody>
             </table>
           </div>
+          </div>
+        `;
+      } else if (tab === 'reports') {
+        body = `
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">تقارير المقررات الدراسية (Course Report)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead><tr class="bg-[#14532d] text-white"><th class="p-2">المقرر</th><th class="p-2">نسبة النجاح</th><th class="p-2">متوسط الدرجات</th><th class="p-2">نقاط القوة</th><th class="p-2">نقاط الضعف</th></tr></thead>
+                  <tbody>
+                    ${state.courseReports.map(cr => `
+                      <tr class="border-b border-slate-100">
+                        <td class="p-2 font-semibold"><span class="ltr font-bold">${cr.code}</span> — ${cr.title}</td>
+                        <td class="p-2 ltr font-bold text-emerald-700">${cr.passRate}</td><td class="p-2 ltr font-bold">${cr.avgGrade}</td>
+                        <td class="p-2">${cr.strengths}</td><td class="p-2 text-amber-800">${cr.weaknesses}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">شكاوى ومقترحات الجودة (Complaint)</div>
+              <div class="space-y-2">
+                ${state.qaComplaints.map(c => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                    <div><strong>${c.id} (${c.category}):</strong> ${c.desc}<div class="text-slate-500">الحل: ${c.resolution}</div></div>
+                    ${c.status === 'مفتوحة' ? `<button type="button" data-cmp="${c.id}" class="btn-resolve-cmp px-2.5 py-1 rounded bg-[#166534] text-white font-bold cursor-pointer">معالجة وإغلاق</button>` : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${c.status} ✓</span>`}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
           </div>
         `;
       } else {
@@ -1326,6 +1513,41 @@
           el.addEventListener('input', e => { state[key] = e.target.value; renderSearchResultsOnly(id); });
         }
       });
+
+      // New ERD/Schema completeness handlers
+      scope.querySelectorAll('.btn-verify-doc').forEach(b => b.addEventListener('click', () => {
+        const d = state.studentDocs.find(x => x.id === Number(b.dataset.docId));
+        if (d) { d.verified = true; d.verifiedAt = '2026-12-01'; showToast('تم توثيق المستند بنجاح', 'success'); renderAll(); }
+      }));
+      scope.querySelectorAll('.btn-approve-sch').forEach(b => b.addEventListener('click', () => {
+        const s = state.scholarships.find(x => x.id === b.dataset.sch);
+        if (s) { s.status = 'معتمدة'; showToast('تم اعتماد المنحة الدراسية', 'success'); renderAll(); }
+      }));
+      scope.querySelectorAll('.btn-pay-inst').forEach(b => b.addEventListener('click', () => {
+        const inst = state.installments.find(x => x.id === b.dataset.inst);
+        if (inst) { inst.status = 'مدفوع'; showToast('تم تسجيل سداد القسط بنجاح', 'success'); renderAll(); }
+      }));
+      const btnFinRep = byId('btnGenFinRep');
+      if (btnFinRep) btnFinRep.addEventListener('click', () => {
+        state.financialReports.unshift({ id: 'FIN-REP-0' + (state.financialReports.length + 1), type: 'تقرير مالي محدث', period: 'حتى 2026-12-01', revenue: 1920000, expenses: 965000, status: 'معتمد' });
+        showToast('تم إصدار التقرير المالي الدوري', 'success'); renderAll();
+      });
+      scope.querySelectorAll('.btn-hire-app').forEach(b => b.addEventListener('click', () => {
+        const app = state.jobApplicants.find(x => x.id === b.dataset.hireApp);
+        if (app) {
+          app.status = 'تم التعيين';
+          state.employees.push({ code: 'EMP-' + (101 + state.employees.length), name: app.name, dept: app.dept, role: app.vacancy, salary: 8500, present: true });
+          showToast(`تم تعيين ${app.name} وإضافته لسجل الموظفين`, 'success'); renderAll();
+        }
+      }));
+      scope.querySelectorAll('.btn-verify-empdoc').forEach(b => b.addEventListener('click', () => {
+        const d = state.empDocs.find(x => x.empCode === b.dataset.empdoc);
+        if (d) { d.verified = true; showToast('تم اعتماد مستند الموظف', 'success'); renderAll(); }
+      }));
+      scope.querySelectorAll('.btn-resolve-cmp').forEach(b => b.addEventListener('click', () => {
+        const c = state.qaComplaints.find(x => x.id === b.dataset.cmp);
+        if (c) { c.status = 'تم الحل'; c.resolution = 'تمت المعالجة والمتابعة من وحدة الجودة'; showToast('تمت معالجة الشكوى وإغلاقها', 'success'); renderAll(); }
+      }));
 
       // Finance
       const finForm = byId('finInvoiceForm');
