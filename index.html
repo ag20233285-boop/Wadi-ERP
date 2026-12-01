@@ -120,14 +120,14 @@
     <main id="mainContent" class="lg:col-span-9 space-y-4 min-w-0"></main>
   </div>
 
-  <!-- Confirmation Modal (for Publish Results) -->
+  <!-- Reusable Confirmation Modal -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-sm w-full p-5 space-y-4 text-right">
-      <h3 class="text-base font-bold text-[#14532d]">تأكيد اعتماد ونشر النتيجة</h3>
-      <p class="text-xs text-slate-600 leading-relaxed">هل أنت متأكد من اعتماد ونشر النتيجة النهائية؟ بعد النشر سيتم <strong>قفل التعديل المباشر للدرجات</strong> وإتاحة النتيجة فوراً على بوابة الطلاب.</p>
+      <h3 id="modalTitle" class="text-base font-bold text-[#14532d]">تأكيد الإجراء</h3>
+      <p id="modalBody" class="text-xs text-slate-600 leading-relaxed"></p>
       <div class="flex justify-end gap-2">
         <button id="btnCancelModal" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">إلغاء</button>
-        <button id="btnConfirmPublish" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تأكيد الاعتماد والنشر</button>
+        <button id="btnConfirmAction" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">تأكيد</button>
       </div>
     </div>
   </div>
@@ -168,6 +168,11 @@
       saSearch: '',
       saProgramFilter: 'all',
       saPage: 1,
+      finSearch: '',
+      hrSearch: '',
+      advSearch: '',
+      qaSearch: '',
+      pendingAction: null,
       pageSize: 4,
 
       wireframe: false,
@@ -189,7 +194,7 @@
         { id: 'APP-101', student: 'عمر خالد حسن', course: 'CS301 - نظم قواعد البيانات', oldMark: 49, reason: 'مراجعة جمع درجات السؤال الثالث', status: 'قيد المراجعة' }
       ],
       auditLog: [
-        { time: '10:15 ص', staff: 'موظف الكنترول', action: 'توليد أرقام الجلوس والأرقام السرية للفرقة الرابعة (CS301)' }
+        { time: '2026-12-01 10:15 ص', staff: 'موظف الكنترول', action: 'توليد أرقام الجلوس والأرقام السرية للفرقة الرابعة (CS301)' }
       ],
 
       students: [
@@ -210,7 +215,7 @@
         { id: 'SP-301', student: 'يوسف طارق إبراهيم', type: 'وقف قيد', details: 'ظروف صحية — فصل أول', status: 'معلق' },
       ],
       saChangeLog: [
-        { time: '09:30 ص', user: 'موظف شؤون الطلاب', field: 'توثيق المستندات', detail: 'تم التحقق من أصل شهادة الثانوية للطالب 20230145' }
+        { time: '2026-12-01 09:30 ص', user: 'موظف شؤون الطلاب', field: 'توثيق المستندات', detail: 'تم التحقق من أصل شهادة الثانوية للطالب 20230145' }
       ],
 
       coursesCatalog: [
@@ -221,7 +226,11 @@
       ],
 
       invoices: [
-        { no: 'INV-2026-01', student: 'أحمد غريب إسماعيل', amount: 8500, bankRef: 'BNK-88421' }
+        { no: 'INV-2026-01', student: 'أحمد غريب إسماعيل', amount: 8500, bankRef: 'BNK-88421' },
+        { no: 'INV-2026-02', student: 'رحمة محمد علي', amount: 8500, bankRef: 'BNK-88422' },
+        { no: 'INV-2026-03', student: 'عمر خالد حسن', amount: 9200, bankRef: 'BNK-88423' },
+        { no: 'INV-2026-04', student: 'مارينا عادل يوسف', amount: 8500, bankRef: 'BNK-88424' },
+        { no: 'INV-2026-05', student: 'محمد طارق سعيد', amount: 7800, bankRef: 'BNK-88425' },
       ],
       feeStructures: [
         { program: 'نظم المعلومات', type: 'رسوم دراسية سنوية', amount: 8500, due: '2026-10-15' },
@@ -238,6 +247,9 @@
         { code: 'EMP-101', name: 'د. وجدي محمد', dept: 'نظم المعلومات', role: 'أستاذ مساعد', salary: 16500, present: true },
         { code: 'EMP-102', name: 'د. سارة علي', dept: 'علوم الحاسب', role: 'مدرس', salary: 14000, present: true },
         { code: 'EMP-103', name: 'أ. محمد محمود', dept: 'الكنترول', role: 'أخصائي كنترول', salary: 8500, present: true },
+        { code: 'EMP-104', name: 'أ. منى إبراهيم', dept: 'شؤون الطلاب', role: 'مدير شؤون الطلاب', salary: 11000, present: true },
+        { code: 'EMP-105', name: 'أ. طارق حسن', dept: 'الإدارة المالية', role: 'محاسب أول', salary: 9800, present: false },
+        { code: 'EMP-106', name: 'د. هبة مصطفى', dept: 'ضمان الجودة', role: 'مدير وحدة الجودة', salary: 15200, present: true },
       ],
       leaveRequests: [
         { id: 'LV-12', emp: 'د. سارة علي', type: 'إجازة اعتيادية', days: 3, status: 'معلق' },
@@ -296,6 +308,15 @@
       { id: 'qa', label: 'ضمان الجودة', en: 'Quality Assurance' },
       { id: 'design', label: 'نظام التصميم', en: 'Design System' },
     ];
+
+    function nowStamp() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const h = d.getHours();
+      const ampm = h >= 12 ? 'م' : 'ص';
+      const h12 = h % 12 || 12;
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(h12)}:${pad(d.getMinutes())} ${ampm}`;
+    }
 
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toastBox');
@@ -466,7 +487,33 @@
             </select>
           </div>
 
-          <div class="overflow-x-auto">
+          <!-- Mobile Cards (< md) -->
+          <div class="md:hidden space-y-2.5">
+            ${pageRows.map(g => {
+              const total = g.cw + g.final + g.mercy;
+              const letter = computeLetter(total);
+              return `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="ltr font-mono font-bold text-[#14532d]">${g.secretNo} · جلوس ${g.seatNo}</span>
+                    <span dir="ltr" class="px-2 py-0.5 rounded-full text-[11px] font-bold ${total >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${total} (${letter})</span>
+                  </div>
+                  <div class="font-semibold">${state.isUnmasked ? g.name : '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-600">الاسم مخفي للسرية</span>'}</div>
+                  <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200">
+                    <span>أعمال السنة: <strong>${g.cw}/${g.cwMax}</strong> · رأفة: <strong class="text-amber-700">${g.mercy}</strong></span>
+                    <div class="flex items-center gap-1">
+                      <span>نهائي:</span>
+                      <input type="number" min="0" max="${g.finalMax}" value="${g.final}" data-grade-id="${g.id}" ${state.isPublished ? 'disabled' : ''}
+                        class="grade-final-input w-16 px-2 py-1 text-xs border border-slate-300 rounded bg-white disabled:bg-slate-100" />
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Desktop Table (md+) -->
+          <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-right border-collapse">
               <thead>
                 <tr class="bg-[#14532d] text-white text-xs">
@@ -608,6 +655,7 @@
             </select>
           </div>
 
+          <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">الاسم</th><th class="p-2">البرنامج / الفرقة</th><th class="p-2">التجنيد</th><th class="p-2">الكارنيه</th><th class="p-2">إجراءات</th></tr></thead>
@@ -781,8 +829,9 @@
             <input id="finAmount" type="number" required placeholder="المبلغ (ج.م)" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white w-28" />
             <button type="submit" class="wf-btn px-3 py-1.5 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">+ إصدار فاتورة</button>
           </form>
+          <input id="finSearchInput" type="text" value="${state.finSearch}" placeholder="بحث برقم الفاتورة أو اسم الطالب..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <div class="space-y-2 text-xs">
-            ${state.invoices.map(inv => `
+            ${state.invoices.filter(inv => !state.finSearch.trim() || inv.no.toLowerCase().includes(state.finSearch.toLowerCase()) || inv.student.includes(state.finSearch)).map(inv => `
               <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div><div class="font-bold"><span class="ltr">${inv.no}</span> — ${inv.student}</div><div class="text-slate-500">المبلغ: ${inv.amount} ج.م · مرجع بنكي: <span class="ltr">${inv.bankRef}</span></div></div>
                 <button id="btnToggleClearance" type="button" class="wf-btn px-3 py-1.5 rounded-lg font-bold text-white cursor-pointer ${state.financialCleared ? 'bg-emerald-600' : 'bg-[#166534]'}">${state.financialCleared ? '✓ إخلاء الطرف ساري' : 'تأكيد التحصيل وإخلاء الطرف'}</button>
@@ -842,11 +891,12 @@
             <input id="hrSal" type="number" required placeholder="الراتب" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white w-28" />
             <button type="submit" class="wf-btn px-3 py-1.5 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">+ تعيين موظف</button>
           </form>
+          <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">الاسم</th><th class="p-2">القسم</th><th class="p-2">الراتب</th><th class="p-2">الحضور اليوم</th></tr></thead>
               <tbody>
-                ${state.employees.map(e => `
+                ${state.employees.filter(e => !state.hrSearch.trim() || e.name.includes(state.hrSearch) || e.dept.includes(state.hrSearch) || e.code.toLowerCase().includes(state.hrSearch.toLowerCase())).map(e => `
                   <tr class="border-b border-slate-100">
                     <td class="p-2 ltr font-bold">${e.code}</td><td class="p-2 font-semibold">${e.name}</td><td class="p-2">${e.dept}</td><td class="p-2">${e.salary} ج.م</td>
                     <td class="p-2"><button type="button" data-att="${e.code}" class="btn-toggle-att px-2 py-0.5 rounded font-bold cursor-pointer ${e.present ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${e.present ? 'حاضر ✓' : 'غائب ✗'}</button></td>
@@ -914,11 +964,12 @@
       let body = '';
       if (tab === 'requests') {
         body = `
+          <input id="advSearchInput" type="text" value="${state.advSearch}" placeholder="بحث باسم الطالب أو رقم الطلب..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الطلب</th><th class="p-2">الطالب</th><th class="p-2">المعدل</th><th class="p-2">الساعات</th><th class="p-2">الإجراء</th></tr></thead>
               <tbody>
-                ${state.advisingRequests.map(r => `
+                ${state.advisingRequests.filter(r => !state.advSearch.trim() || r.student.includes(state.advSearch) || r.id.toLowerCase().includes(state.advSearch.toLowerCase())).map(r => `
                   <tr class="border-b border-slate-100">
                     <td class="p-2 ltr font-bold">${r.id}</td><td class="p-2 font-semibold">${r.student}</td>
                     <td class="p-2 ltr font-bold ${r.gpa < 2 ? 'text-rose-600' : 'text-emerald-700'}">${r.gpa}</td>
@@ -965,11 +1016,13 @@
       let body = '';
       if (tab === 'specs') {
         body = `
+          <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <input id="qaSearchInput" type="text" value="${state.qaSearch}" placeholder="بحث بكود المقرر أو اسمه..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">المقرر</th><th class="p-2">مطابقة المعايير</th><th class="p-2">الحالة</th></tr></thead>
               <tbody>
-                ${state.courseSpecs.map(c => `
+                ${state.courseSpecs.filter(c => !state.qaSearch.trim() || c.code.toLowerCase().includes(state.qaSearch.toLowerCase()) || c.title.includes(state.qaSearch)).map(c => `
                   <tr class="border-b border-slate-100">
                     <td class="p-2 ltr font-bold">${c.code}</td><td class="p-2 font-semibold">${c.title}</td><td class="p-2">${c.iloMatch}</td>
                     <td class="p-2">${c.status === 'قيد المراجعة' ? `<button type="button" data-spec="${c.code}" class="btn-approve-spec px-2.5 py-1 rounded bg-[#166534] text-white font-bold cursor-pointer">اعتماد التوصيف</button>` : `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${c.status}</span>`}</td>
@@ -981,6 +1034,8 @@
         `;
       } else if (tab === 'actions') {
         body = `
+          <input id="hrSearchInput" type="text" value="${state.hrSearch}" placeholder="بحث باسم الموظف أو القسم أو الكود..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
+          <input id="qaSearchInput" type="text" value="${state.qaSearch}" placeholder="بحث بكود المقرر أو اسمه..." class="w-full px-3 py-1.5 mb-2.5 rounded-lg border border-slate-300 text-xs" />
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse text-xs">
               <thead><tr class="bg-[#14532d] text-white"><th class="p-2">الكود</th><th class="p-2">المقرر</th><th class="p-2">الإجراء</th><th class="p-2">الموعد</th><th class="p-2">الحالة</th></tr></thead>
@@ -1070,7 +1125,7 @@
       const btnGenSec = document.getElementById('btnGenSecrets');
       if (btnGenSec) btnGenSec.addEventListener('click', () => {
         state.grades.forEach(g => g.secretNo = 'SEC-' + Math.floor(4000 + Math.random() * 5999));
-        state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: 'إعادة توليد الأرقام السرية' });
+        state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: 'إعادة توليد الأرقام السرية' });
         showToast('تم توليد أرقام سرية جديدة بنجاح', 'success'); renderAll();
       });
 
@@ -1088,7 +1143,7 @@
             inp.value = oldVal; return;
           }
           g.final = val;
-          state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: `تعديل درجة النهائي (${g.secretNo}) من ${oldVal} إلى ${val}` });
+          state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: `تعديل درجة النهائي (${g.secretNo}) من ${oldVal} إلى ${val}` });
           showToast('تم حفظ الدرجة وتوثيقها في سجل التدقيق', 'success');
           renderAll();
         });
@@ -1096,20 +1151,21 @@
 
       const btnUnmask = document.getElementById('btnUnmask');
       if (btnUnmask) btnUnmask.addEventListener('click', () => {
-        state.isUnmasked = !state.isUnmasked;
-        state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: state.isUnmasked ? 'فك الأرقام السرية' : 'إعادة إخفاء الأسماء' });
-        renderAll();
+        if (!state.isUnmasked) {
+          openConfirmModal('unmask', 'تأكيد فك الأرقام السرية', 'هل أنت متأكد من فك الأرقام السرية وإظهار أسماء الطلاب أمام الدرجات؟ سيتم توثيق هذا الإجراء في سجل التدقيق.');
+        } else {
+          state.isUnmasked = false;
+          state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: 'إعادة تفعيل السرية وإخفاء الأسماء' });
+          renderAll();
+        }
       });
 
       const btnOpenModal = document.getElementById('btnOpenPublishModal');
       if (btnOpenModal) btnOpenModal.addEventListener('click', () => {
         if (state.isPublished) {
-          state.isPublished = false;
-          state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: 'إلغاء نشر النتيجة وإعادة فتح الرصد' });
-          showToast('تمت إعادة النتيجة إلى حالة مسودة وفتح التعديل', 'warn');
-          renderAll();
+          openConfirmModal('unpublish', 'تأكيد إلغاء نشر النتيجة', 'هل أنت متأكد من إلغاء نشر النتيجة وإخفائها عن الطلاب لإعادة فتح الرصد؟');
         } else {
-          document.getElementById('confirmModal').classList.remove('hidden');
+          openConfirmModal('publish', 'تأكيد اعتماد ونشر النتيجة', 'هل أنت متأكد من اعتماد ونشر النتيجة النهائية؟ بعد النشر سيتم قفل التعديل المباشر للدرجات وإتاحة النتيجة للطلاب.');
         }
       });
 
@@ -1118,7 +1174,7 @@
         let count = 0;
         state.grades.forEach(g => { const tot = g.cw + g.final; if (tot >= 48 && tot < 50 && g.mercy === 0) { g.mercy = 50 - tot; count++; } });
         if (count > 0) {
-          state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: `تطبيق قواعد الرأفة على ${count} طلاب` });
+          state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: `تطبيق قواعد الرأفة على ${count} طلاب` });
           showToast(`تم تطبيق الرأفة على ${count} طلاب`, 'success');
         } else showToast('لا توجد حالات جديدة مؤهلة للرأفة', 'warn');
         renderAll();
@@ -1132,7 +1188,7 @@
           if (st) {
             const oldF = st.final;
             st.final = Math.min(st.finalMax, st.final + 2);
-            state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: `اعتماد التظلم ${ap.id} للطالب ${ap.student} وتعديل النهائي من ${oldF} إلى ${st.final}` });
+            state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: `اعتماد التظلم ${ap.id} للطالب ${ap.student} وتعديل النهائي من ${oldF} إلى ${st.final}` });
           }
           showToast('تم اعتماد التظلم وتعديل الدرجة وتوثيقها في سجل التدقيق', 'success');
           renderAll();
@@ -1156,14 +1212,14 @@
         const military = document.getElementById('saMilitary').value;
         if (state.editingStudentCode) {
           const st = state.students.find(s => s.code === state.editingStudentCode);
-          state.saChangeLog.unshift({ time: 'الآن', user: state.currentUser.roleName, field: `تعديل الطالب ${st.code}`, detail: `تحديث البيانات: ${st.name} -> ${name} (${program} - فرقة ${level})` });
+          state.saChangeLog.unshift({ time: nowStamp(), user: state.currentUser.roleName, field: `تعديل الطالب ${st.code}`, detail: `تحديث البيانات: ${st.name} -> ${name} (${program} - فرقة ${level})` });
           Object.assign(st, { name, nationalId, phone, program, level, military });
           state.editingStudentCode = null;
           showToast('تم حفظ التعديلات وتوثيقها في سجل التعديلات', 'success');
         } else {
           const code = '2026' + Math.floor(1000 + Math.random() * 8999);
           state.students.unshift({ code, nationalId, name, program, level, phone, military, cardIssued: false });
-          state.saChangeLog.unshift({ time: 'الآن', user: state.currentUser.roleName, field: 'إضافة طالب', detail: `قيد الطالب ${name} بكود ${code}` });
+          state.saChangeLog.unshift({ time: nowStamp(), user: state.currentUser.roleName, field: 'إضافة طالب', detail: `قيد الطالب ${name} بكود ${code}` });
           showToast(`تم قيد الطالب الجديد بكود ${code}`, 'success');
         }
         renderAll();
@@ -1177,7 +1233,7 @@
         b.addEventListener('click', () => {
           const st = state.students.find(s => s.code === b.dataset.cardCode);
           st.cardIssued = true;
-          state.saChangeLog.unshift({ time: 'الآن', user: state.currentUser.roleName, field: 'إصدار كارنيه', detail: `إصدار البطاقة الجامعية للطالب ${st.name}` });
+          state.saChangeLog.unshift({ time: nowStamp(), user: state.currentUser.roleName, field: 'إصدار كارنيه', detail: `إصدار البطاقة الجامعية للطالب ${st.name}` });
           showToast(`تم إصدار الكارنيه للطالب ${st.name}`, 'success'); renderAll();
         });
       });
@@ -1194,7 +1250,7 @@
           const r = state.saRequests.find(x => x.id === b.dataset.saReq);
           if (r.type.includes('شهادة') && !state.financialCleared) { showToast('مرفوض: لا يمكن إصدار الشهادة قبل إخلاء الطرف المالي', 'error'); return; }
           r.status = 'معتمد';
-          state.saChangeLog.unshift({ time: 'الآن', user: state.currentUser.roleName, field: r.type, detail: `اعتماد الطلب ${r.id} للطالب ${r.student}` });
+          state.saChangeLog.unshift({ time: nowStamp(), user: state.currentUser.roleName, field: r.type, detail: `اعتماد الطلب ${r.id} للطالب ${r.student}` });
           showToast(`تم اعتماد ${r.type} بنجاح`, 'success'); renderAll();
         });
       });
@@ -1233,7 +1289,7 @@
           const v = Number(inp.value);
           if (isNaN(v) || v < 0 || v > g.cwMax) { showToast(`خطأ: أعمال السنة يجب أن تكون بين 0 و ${g.cwMax}`, 'error'); inp.value = oldCw; return; }
           g.cw = v;
-          state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: `تعديل أعمال السنة (${g.secretNo}) من ${oldCw} إلى ${v}` });
+          state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: `تعديل أعمال السنة (${g.secretNo}) من ${oldCw} إلى ${v}` });
           showToast('تم حفظ درجة أعمال السنة وتوثيقها', 'success');
         });
       });
@@ -1243,6 +1299,15 @@
         state.courseSpecs.unshift({ code: document.getElementById('facCourseCode').value, title: document.getElementById('facCourseTitle').value, iloMatch: '98% متطابق مع NARS', status: 'قيد المراجعة' });
         showToast('تم رفع توصيف المقرر لوحدة الجودة بنجاح', 'success');
       });
+
+      const finSearch = document.getElementById('finSearchInput');
+      if (finSearch) finSearch.addEventListener('input', e => { state.finSearch = e.target.value; renderAll(); });
+      const hrSearch = document.getElementById('hrSearchInput');
+      if (hrSearch) hrSearch.addEventListener('input', e => { state.hrSearch = e.target.value; renderAll(); });
+      const advSearch = document.getElementById('advSearchInput');
+      if (advSearch) advSearch.addEventListener('input', e => { state.advSearch = e.target.value; renderAll(); });
+      const qaSearch = document.getElementById('qaSearchInput');
+      if (qaSearch) qaSearch.addEventListener('input', e => { state.qaSearch = e.target.value; renderAll(); });
 
       // Finance
       const finForm = document.getElementById('finInvoiceForm');
@@ -1400,11 +1465,30 @@
       document.getElementById('confirmModal').classList.add('hidden');
     });
 
-    document.getElementById('btnConfirmPublish').addEventListener('click', () => {
+    function openConfirmModal(action, title, bodyText) {
+      state.pendingAction = action;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = bodyText;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnConfirmAction').addEventListener('click', () => {
       document.getElementById('confirmModal').classList.add('hidden');
-      state.isPublished = true;
-      state.auditLog.unshift({ time: 'الآن', staff: state.currentUser.roleName, action: 'اعتماد ونشر النتيجة النهائية (قفل التعديل المباشر)' });
-      showToast('تم اعتماد النتيجة ونشرها وقفل التعديل المباشر', 'success');
+      const act = state.pendingAction;
+      state.pendingAction = null;
+      if (act === 'publish') {
+        state.isPublished = true;
+        state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: 'اعتماد ونشر النتيجة النهائية (قفل التعديل المباشر)' });
+        showToast('تم اعتماد النتيجة ونشرها وقفل التعديل المباشر', 'success');
+      } else if (act === 'unpublish') {
+        state.isPublished = false;
+        state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: 'إلغاء نشر النتيجة وإعادة فتح الرصد' });
+        showToast('تم إلغاء النشر وإعادة فتح التعديل', 'warn');
+      } else if (act === 'unmask') {
+        state.isUnmasked = true;
+        state.auditLog.unshift({ time: nowStamp(), staff: state.currentUser.roleName, action: 'فك الأرقام السرية وإظهار أسماء الطلاب' });
+        showToast('تم فك الأرقام السرية وتوثيق الإجراء', 'info');
+      }
       renderAll();
     });
 
