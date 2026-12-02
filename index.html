@@ -1478,11 +1478,9 @@
       if (tab === 'invoices') {
         body = `
           <form id="finInvoiceForm" class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 mb-4 flex flex-wrap gap-2 items-center text-xs">
-            <div class="flex-1 min-w-[200px]">
-              <input id="finStudent" type="text" list="registeredStudentsList" required placeholder="ابحث بكود الطالب (مثال: 20230145) أو الاسم..." class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white" />
-              <datalist id="registeredStudentsList">
-                ${state.students.map(s => `<option value="${s.code}">${s.name}</option>`).join('')}
-              </datalist>
+            <div class="flex-1 min-w-[200px] relative">
+              <input id="finStudent" type="text" autocomplete="off" required placeholder="ابحث بكود الطالب (مثال: 20230145) أو الاسم..." class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white" />
+              <div id="finStudentResults" class="hidden absolute z-20 left-0 right-0 top-full mt-1 rounded-lg border border-slate-300 bg-white shadow-lg max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
               <div id="finStudentMatch" class="text-[11px] mt-1 font-semibold text-slate-500"></div>
             </div>
             <input id="finAmount" type="number" required placeholder="المبلغ (ج.م)" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white w-28" />
@@ -1493,7 +1491,7 @@
           <div class="space-y-2 text-xs">
             ${state.invoices.filter(inv => !state.finSearch.trim() || inv.no.toLowerCase().includes(state.finSearch.toLowerCase()) || inv.student.includes(state.finSearch)).map(inv => `
               <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <div><div class="font-bold"><span class="ltr">${inv.no}</span> — ${inv.student}</div><div class="text-slate-500">المبلغ: ${inv.amount} ج.م · مرجع بنكي: <span class="ltr">${inv.bankRef}</span></div></div>
+                <div><div class="font-bold"><span class="ltr">${inv.no}</span> — ${inv.student} <span class="ltr text-[11px] text-slate-400">(${(state.students.find(s => s.name === inv.student) || {}).code || ""})</span></div><div class="text-slate-500">المبلغ: ${inv.amount} ج.م · مرجع بنكي: <span class="ltr">${inv.bankRef}</span></div></div>
                 <button type="button" data-inv-no="${inv.no}" class="btn-toggle-clearance wf-btn px-3 py-1.5 rounded-lg font-bold text-white cursor-pointer ${inv.cleared ? 'bg-emerald-600' : 'bg-[#166534]'}">${inv.cleared ? '✓ إخلاء الطرف ساري' : 'تأكيد التحصيل وإخلاء الطرف'}</button>
               </div>
             `).join('')}
@@ -2267,15 +2265,44 @@
       if (finStuIn) finStuIn.addEventListener('input', e => {
         const q = e.target.value.trim();
         const badge = document.getElementById('finStudentMatch');
-        if (!badge) return;
-        if (!q) { badge.textContent = ''; return; }
-        const found = state.students.find(s => s.code === q || s.name === q);
-        if (found) {
+        const resBox = document.getElementById('finStudentResults');
+        if (!badge || !resBox) return;
+        if (!q) {
+          badge.textContent = '';
+          resBox.classList.add('hidden');
+          resBox.innerHTML = '';
+          return;
+        }
+        const exact = state.students.find(s => s.code === q || s.name === q);
+        if (exact) {
           badge.className = 'text-[11px] mt-1 font-semibold text-emerald-700';
-          badge.textContent = `✓ طالب مقيد: ${found.name} (${found.code})`;
+          badge.textContent = `✓ طالب مقيد: ${exact.name} (${exact.code})`;
+          resBox.classList.add('hidden');
+          return;
+        }
+        const matches = state.students.filter(s => s.code.includes(q) || s.name.includes(q)).slice(0, 5);
+        if (matches.length > 0) {
+          badge.className = 'text-[11px] mt-1 font-semibold text-amber-700';
+          badge.textContent = `اختر الطالب من النتائج (${matches.length}):`;
+          resBox.innerHTML = matches.map(s => `
+            <button type="button" data-pick-code="${s.code}" class="btn-pick-finstu w-full text-right px-3 py-2 text-xs hover:bg-emerald-50 flex justify-between items-center cursor-pointer">
+              <span class="font-bold">${s.name}</span>
+              <span class="ltr font-mono text-[#14532d]">${s.code}</span>
+            </button>
+          `).join('');
+          resBox.classList.remove('hidden');
+          resBox.querySelectorAll('.btn-pick-finstu').forEach(b => b.addEventListener('click', () => {
+            const picked = state.students.find(s => s.code === b.dataset.pickCode);
+            if (!picked) return;
+            finStuIn.value = picked.code;
+            resBox.classList.add('hidden');
+            badge.className = 'text-[11px] mt-1 font-semibold text-emerald-700';
+            badge.textContent = `✓ طالب مقيد: ${picked.name} (${picked.code})`;
+          }));
         } else {
+          resBox.classList.add('hidden');
           badge.className = 'text-[11px] mt-1 font-semibold text-rose-600';
-          badge.textContent = '✗ الكود أو الاسم غير مسجل في شؤون الطلاب';
+          badge.textContent = '✗ لا يوجد طالب مسجل بهذا الكود أو الاسم';
         }
       });
       if (finForm) finForm.addEventListener('submit', e => {
