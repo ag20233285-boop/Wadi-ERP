@@ -458,11 +458,11 @@
       ],
 
       invoices: [
-        { no: 'INV-2026-01', student: 'أحمد غريب إسماعيل', amount: 8500, bankRef: 'BNK-88421' },
-        { no: 'INV-2026-02', student: 'رحمة محمد علي', amount: 8500, bankRef: 'BNK-88422' },
-        { no: 'INV-2026-03', student: 'عمر خالد حسن', amount: 9200, bankRef: 'BNK-88423' },
-        { no: 'INV-2026-04', student: 'مارينا عادل يوسف', amount: 8500, bankRef: 'BNK-88424' },
-        { no: 'INV-2026-05', student: 'محمد طارق سعيد', amount: 7800, bankRef: 'BNK-88425' },
+        { no: 'INV-2026-01', student: 'أحمد غريب إسماعيل', amount: 8500, bankRef: 'BNK-88421', cleared: false },
+        { no: 'INV-2026-02', student: 'رحمة محمد علي', amount: 8500, bankRef: 'BNK-88422', cleared: false },
+        { no: 'INV-2026-03', student: 'عمر خالد حسن', amount: 9200, bankRef: 'BNK-88423', cleared: false },
+        { no: 'INV-2026-04', student: 'مارينا عادل يوسف', amount: 8500, bankRef: 'BNK-88424', cleared: false },
+        { no: 'INV-2026-05', student: 'محمد طارق سعيد', amount: 7800, bankRef: 'BNK-88425', cleared: false },
       ],
       feeStructures: [
         { program: 'نظم المعلومات', type: 'رسوم دراسية سنوية', amount: 8500, due: '2026-10-15' },
@@ -1357,7 +1357,7 @@
             ${state.invoices.filter(inv => !state.finSearch.trim() || inv.no.toLowerCase().includes(state.finSearch.toLowerCase()) || inv.student.includes(state.finSearch)).map(inv => `
               <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div><div class="font-bold"><span class="ltr">${inv.no}</span> — ${inv.student}</div><div class="text-slate-500">المبلغ: ${inv.amount} ج.م · مرجع بنكي: <span class="ltr">${inv.bankRef}</span></div></div>
-                <button id="btnToggleClearance" type="button" class="wf-btn px-3 py-1.5 rounded-lg font-bold text-white cursor-pointer ${state.financialCleared ? 'bg-emerald-600' : 'bg-[#166534]'}">${state.financialCleared ? '✓ إخلاء الطرف ساري' : 'تأكيد التحصيل وإخلاء الطرف'}</button>
+                <button type="button" data-inv-no="${inv.no}" class="btn-toggle-clearance wf-btn px-3 py-1.5 rounded-lg font-bold text-white cursor-pointer ${inv.cleared ? 'bg-emerald-600' : 'bg-[#166534]'}">${inv.cleared ? '✓ إخلاء الطرف ساري' : 'تأكيد التحصيل وإخلاء الطرف'}</button>
               </div>
             `).join('')}
           </div>
@@ -2067,14 +2067,19 @@
       if (finForm) finForm.addEventListener('submit', e => {
         e.preventDefault();
         const no = 'INV-2026-0' + (state.invoices.length + 1);
-        state.invoices.unshift({ no, student: document.getElementById('finStudent').value, amount: Number(document.getElementById('finAmount').value), bankRef: 'BNK-' + Math.floor(10000 + Math.random() * 89999) });
+        state.invoices.unshift({ no, student: document.getElementById('finStudent').value, amount: Number(document.getElementById('finAmount').value), bankRef: 'BNK-' + Math.floor(10000 + Math.random() * 89999), cleared: false });
         showToast(`تم إصدار الفاتورة ${no}`, 'success'); renderAll();
       });
-      const btnClear = byId('btnToggleClearance');
-      if (btnClear) btnClear.addEventListener('click', () => {
-        state.financialCleared = !state.financialCleared;
-        showToast(state.financialCleared ? 'تم إصدار إخلاء الطرف المالي' : 'تم إلغاء إخلاء الطرف المالي', 'success'); renderAll();
-      });
+      scope.querySelectorAll('.btn-toggle-clearance').forEach(btn => btn.addEventListener('click', () => {
+        const inv = state.invoices.find(x => x.no === btn.dataset.invNo);
+        if (!inv) return;
+        inv.cleared = !inv.cleared;
+        if (inv.student.includes('أحمد غريب') || inv.no === 'INV-2026-01') {
+          state.financialCleared = inv.cleared;
+        }
+        showToast(inv.cleared ? `تم إصدار إخلاء الطرف المالي للطالب: ${inv.student}` : `تم إلغاء إخلاء الطرف للطالب: ${inv.student}`, inv.cleared ? 'success' : 'warn');
+        renderAll();
+      }));
       scope.querySelectorAll('.btn-approve-ref').forEach(b => {
         b.addEventListener('click', () => { const r = state.refunds.find(x => x.id === b.dataset.ref); r.status = 'معتمد ✓'; showToast('تم اعتماد طلب الاسترداد', 'success'); renderAll(); });
       });
