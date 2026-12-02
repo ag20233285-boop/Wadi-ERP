@@ -596,6 +596,10 @@
         { id: 'CMP-11', category: 'معامل الحاسب', desc: 'بطء بعض الأجهزة في معمل 3 أثناء التدريب العملي', date: '2026-11-22', status: 'مفتوحة', resolution: '-' },
         { id: 'CMP-12', category: 'جداول المحاضرات', desc: 'تعارض توقيت سكشن CS301 مع مقرر اختياري', date: '2026-11-25', status: 'تم الحل', resolution: 'تم نقل السكشن للفترة الثالثة' },
       ],
+      studentAdvisor: { name: 'د. رانيا فاروق', dept: 'نظم المعلومات', email: 'rania.farouk@sva.edu.eg', office: 'مبنى أ - الدور الثالث' },
+      studentAppointments: [
+        { id: 'APT-201', student: 'أحمد غريب إسماعيل', slot: '2026-12-03 10:00 ص', topic: 'مراجعة الخطة الدراسية للفرقة الرابعة', status: 'مؤكد من المرشد ✓' }
+      ],
       ssrStatus: 'مسودة قيد المراجعة',
     };
 
@@ -756,7 +760,7 @@
             <h2 class="text-lg font-bold">لوحة القيادة التنفيذية لنظام معهد الوادي</h2>
             <p class="text-xs text-slate-200 mt-0.5">متابعة حية لجميع الإدارات الـ 7 وتدفق البيانات بين الكنترول وشؤون الطلاب والمالية والجودة</p>
           </div>
-          <span class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-100 text-xs font-bold">العام الجامعي 2026 / 2027</span>
+          <div class="flex flex-wrap items-center gap-2"><span class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-100 text-xs font-bold">العام الجامعي 2026 / 2027</span><button id="btnResetDemoData" type="button" class="px-3 py-1.5 rounded-full bg-rose-600/85 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">تصفير البيانات التجريبية</button></div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1268,16 +1272,131 @@
               `).join('')}
             </div>
           </div>
-          <div class="wf-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-            <h3 class="text-sm font-bold text-[#14532d] mb-3">2. النتائج والتظلمات وطلبات الشهادات</h3>
+
+          <div class="wf-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-[#14532d]">2. النتائج والتظلمات وطلبات الشهادات</h3>
             ${state.isPublished ? `
-              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs space-y-1.5 mb-3">
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs space-y-1.5">
                 <div class="flex justify-between"><span>المقرر:</span><strong>CS301 - نظم قواعد البيانات</strong></div>
                 <div class="flex justify-between"><span>المجموع الكلي:</span><strong dir="ltr">${total} / 100 (${computeLetter(total)})</strong></div>
               </div>
               <button id="btnStudentAppeal" type="button" class="wf-btn w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">تقديم تظلم على نتيجة CS301</button>
-            ` : `<div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center mb-3">النتيجة قيد المراجعة والاعتماد حالياً وستظهر فور اعتمادها رسمياً.</div>`}
-            <button id="btnStudentCertReq" type="button" class="wf-btn w-full mt-2 py-2 rounded-lg bg-[#14532d] text-white text-xs font-bold cursor-pointer">طلب شهادة قيد إلكترونية</button>
+            ` : `<div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center">النتيجة قيد المراجعة والاعتماد حالياً وستظهر فور اعتمادها رسمياً.</div>`}
+            <button id="btnStudentCertReq" type="button" class="wf-btn w-full py-2 rounded-lg bg-[#14532d] text-white text-xs font-bold cursor-pointer">طلب شهادة قيد إلكترونية</button>
+
+            <div class="space-y-1.5 text-xs pt-1 border-t border-slate-200">
+              <div class="font-bold text-slate-600">متابعة طلبات الشهادات والتظلمات:</div>
+              ${state.appeals.filter(a => a.student.includes('أحمد غريب')).map(a => `
+                <div class="p-2 rounded bg-slate-50 border border-slate-200 flex justify-between items-center gap-2">
+                  <span>تظلم <strong class="ltr">${a.id}</strong> (${a.course.split(' ')[0]})</span>
+                  <span class="px-2 py-0.5 rounded font-bold shrink-0 ${a.status.includes('مقبول') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${a.status}</span>
+                </div>
+              `).join('')}
+              ${state.saRequests.filter(r => r.student.includes('أحمد غريب')).map(r => `
+                <div class="p-2 rounded bg-slate-50 border border-slate-200 flex justify-between items-center gap-2">
+                  <span>${r.type} (<strong class="ltr">${r.id}</strong>)</span>
+                  <span class="px-2 py-0.5 rounded font-bold shrink-0 ${r.status.includes('معتمد') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="wf-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2.5 text-xs">
+            <h3 class="text-sm font-bold text-[#14532d]">3. رقم الجلوس واللجنة وجدول الامتحانات</h3>
+            ${(() => {
+              const mySeat = state.seatAssignments.find(s => s.name.includes('أحمد غريب')) || state.seatAssignments[0];
+              return `<div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex flex-wrap justify-between items-center gap-2">
+                <span>رقم الجلوس: <strong class="ltr text-[#14532d]">${mySeat.seatNo}</strong> · اللجنة: <strong>${mySeat.hall}</strong></span>
+                <span class="px-2 py-0.5 rounded bg-white border border-emerald-200 font-semibold">${mySeat.row}</span>
+              </div>`;
+            })()}
+            <div class="space-y-1.5">
+              ${state.examSchedule.map(ex => `
+                <div class="p-2 rounded bg-slate-50 border border-slate-200 flex justify-between items-center gap-2">
+                  <span><strong class="ltr">${ex.code}</strong> — ${ex.title}</span>
+                  <span class="ltr text-[11px] text-slate-500 shrink-0">${ex.date} · ${ex.time} (${ex.hall})</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="wf-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3 text-xs">
+            <h3 class="text-sm font-bold text-[#14532d]">4. الفاتورة الدراسية وشكاوى الجودة</h3>
+            ${(() => {
+              const myInv = state.invoices.find(i => i.student.includes('أحمد غريب')) || state.invoices[0];
+              return `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                <span>فاتورة <strong class="ltr">${myInv.no}</strong> · <strong>${myInv.amount} ج.م</strong></span>
+                <span class="px-2 py-0.5 rounded font-bold ${myInv.cleared ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${myInv.cleared ? 'تم السداد ✓' : 'مستحق السداد'}</span>
+              </div>`;
+            })()}
+            <form id="studentComplaintForm" class="space-y-2 pt-1 border-t border-slate-200">
+              <div class="font-bold text-[#14532d]">رفع شكوى أو مقترح لوحدة ضمان الجودة</div>
+              <select id="stuCmpCat" class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white">
+                <option value="معامل الحاسب">معامل الحاسب والقاعات</option>
+                <option value="جداول المحاضرات">جداول المحاضرات والامتحانات</option>
+                <option value="الخدمات الطلابية">الخدمات الطلابية</option>
+              </select>
+              <input id="stuCmpDesc" type="text" required placeholder="اكتب تفاصيل الشكوى أو المقترح..." class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white" />
+              <button type="submit" class="wf-btn w-full py-2 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">إرسال لوحدة ضمان الجودة</button>
+            </form>
+            <div class="space-y-1.5">
+              ${state.qaComplaints.slice(0, 2).map(c => `
+                <div class="p-2 rounded bg-slate-50 border border-slate-200 flex justify-between items-center gap-2">
+                  <span class="truncate"><strong>${c.id}:</strong> ${c.desc}</span>
+                  <span class="px-2 py-0.5 rounded font-bold shrink-0 ${c.status === 'تم الحل' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${c.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="wf-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="text-sm font-bold text-[#14532d]">5. المرشد الأكاديمي وحجز المقابلات وطلبات التسجيل</h3>
+              <p class="text-xs text-slate-500 mt-0.5">المرشد المسؤول: <strong class="text-[#14532d]">${state.studentAdvisor.name}</strong> · ${state.studentAdvisor.dept} · <span class="ltr">${state.studentAdvisor.email}</span></p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">المعدل التراكمي: 3.28 (جيد جداً)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <form id="studentAptForm" class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="font-bold text-[#14532d]">حجز موعد مقابلة مع المرشد الأكاديمي</div>
+              <select id="aptSlotSelect" class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white">
+                <option value="2026-12-04 10:00 ص">الخميس 2026-12-04 · 10:00 ص</option>
+                <option value="2026-12-07 12:00 م">الأحد 2026-12-07 · 12:00 ظهراً</option>
+                <option value="2026-12-09 11:00 ص">الثلاثاء 2026-12-09 · 11:00 ص</option>
+              </select>
+              <input id="aptTopicInput" type="text" required placeholder="سبب المقابلة (مثال: استفسار عن متطلب IS202)" class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white" />
+              <button type="submit" class="wf-btn w-full py-2 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">تأكيد حجز المقابلة</button>
+              <div class="space-y-1.5 pt-1">
+                ${state.studentAppointments.map(a => `
+                  <div class="p-2 rounded bg-white border border-slate-200 flex justify-between items-center gap-2">
+                    <span><strong>${a.slot}:</strong> ${a.topic}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0">${a.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </form>
+
+            <form id="studentAdvReqForm" class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="font-bold text-[#14532d]">رفع طلب تسجيل استثنائي / زيادة ساعات للإرشاد</div>
+              <select id="advReqType" class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white">
+                <option value="استثناء متطلب سابق (IS410)">استثناء متطلب سابق (IS410)</option>
+                <option value="زيادة حد الساعات المعتمدة">زيادة حد الساعات المعتمدة</option>
+                <option value="إضافة / حذف مقرر بعد الموعد">إضافة / حذف مقرر بعد الموعد</option>
+              </select>
+              <input id="advReqHours" type="number" min="3" max="21" value="18" class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white" />
+              <button type="submit" class="wf-btn w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold cursor-pointer">إرسال الطلب للمرشد الأكاديمي</button>
+              <div class="space-y-1.5 pt-1">
+                ${state.advisingRequests.filter(r => r.student.includes('أحمد غريب')).map(r => `
+                  <div class="p-2 rounded bg-white border border-slate-200 flex justify-between items-center gap-2">
+                    <span><strong class="ltr">${r.id}</strong> (${r.hours} ساعة)</span>
+                    <span class="px-2 py-0.5 rounded font-bold shrink-0 ${r.status === 'معتمد' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </form>
           </div>
         </div>
       `;
@@ -1316,14 +1435,26 @@
         `;
       } else {
         body = `
-          <form id="facSpecForm" class="space-y-3 text-xs">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-              <input id="facCourseCode" type="text" required placeholder="كود المقرر (مثال: CS405)" class="px-2.5 py-1.5 rounded border border-slate-300 ltr" />
-              <input id="facCourseTitle" type="text" required placeholder="اسم المقرر" class="px-2.5 py-1.5 rounded border border-slate-300" />
-            </div>
-            <input id="facIlo" type="text" required placeholder="مخرجات التعلم المستهدفة المطابقة للمعايير القومية" class="w-full px-2.5 py-1.5 rounded border border-slate-300" />
-            <button type="submit" class="wf-btn px-4 py-1.5 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">رفع توصيف المقرر لوحدة الجودة</button>
-          </form>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <form id="facSpecForm" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="font-bold text-[#14532d]">رفع توصيف مقرر (Course Specification)</div>
+              <input id="facCourseCode" type="text" required placeholder="كود المقرر (مثال: CS405)" class="w-full px-2.5 py-1.5 rounded border border-slate-300 ltr" />
+              <input id="facCourseTitle" type="text" required placeholder="اسم المقرر" class="w-full px-2.5 py-1.5 rounded border border-slate-300" />
+              <input id="facIlo" type="text" required placeholder="مخرجات التعلم المستهدفة المطابقة للمعايير" class="w-full px-2.5 py-1.5 rounded border border-slate-300" />
+              <button type="submit" class="wf-btn w-full py-2 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">رفع التوصيف لوحدة الجودة</button>
+            </form>
+            <form id="facReportForm" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="font-bold text-[#14532d]">رفع تقرير مقرر نهاية الترم (Course Report)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="facRepCode" type="text" required placeholder="كود المقرر" class="px-2.5 py-1.5 rounded border border-slate-300 ltr" />
+                <input id="facRepRate" type="text" required placeholder="نسبة النجاح (مثال: 91%)" class="px-2.5 py-1.5 rounded border border-slate-300 ltr" />
+              </div>
+              <input id="facRepTitle" type="text" required placeholder="اسم المقرر" class="w-full px-2.5 py-1.5 rounded border border-slate-300" />
+              <input id="facRepStrength" type="text" required placeholder="أهم نقاط القوة" class="w-full px-2.5 py-1.5 rounded border border-slate-300" />
+              <input id="facRepWeak" type="text" required placeholder="نقاط التحسين والمقترحات" class="w-full px-2.5 py-1.5 rounded border border-slate-300" />
+              <button type="submit" class="wf-btn w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold cursor-pointer">إرسال تقرير المقرر لوحدة الجودة</button>
+            </form>
+          </div>
         `;
       }
       return `
@@ -1574,7 +1705,7 @@
       const tab = state.subTab.advising;
       const tabs = [
         { id: 'requests', label: `اعتماد طلبات التسجيل (${state.advisingRequests.length})` },
-        { id: 'sessions', label: `جلسات الإرشاد والإنذارات (${state.advisingSessions.length})` },
+        { id: 'sessions', label: `المقابلات والجلسات (${state.studentAppointments.length + state.advisingSessions.length})` },
         { id: 'plan', label: `الخطة الدراسية وقواعد الساعات (${state.studyPlanCourses.length})` },
         { id: 'grad', label: `فحص أهلية التخرج (${state.gradAudits.length})` },
       ];
@@ -1602,11 +1733,29 @@
         `;
       } else if (tab === 'sessions') {
         body = `
-          <div class="mb-3 flex justify-between items-center text-xs">
-            <span>سجل الجلسات والإنذارات الأكاديمية (أقل من 2.00)</span>
-            <button id="btnIssueWarn" type="button" class="wf-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold cursor-pointer">+ إصدار إنذار أكاديمي</button>
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="font-bold text-[#14532d] mb-2">طلبات مواعيد المقابلات الواردة من الطلاب</div>
+              <div class="space-y-2">
+                ${state.studentAppointments.map(a => `
+                  <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                      <strong>${a.student || 'أحمد غريب إسماعيل'}</strong> · <span class="ltr">${a.slot}</span>
+                      <div class="text-slate-500">${a.topic}</div>
+                    </div>
+                    ${a.status.includes('بانتظار') ? `<button type="button" data-apt-id="${a.id}" class="btn-confirm-apt px-3 py-1 rounded bg-[#166534] text-white font-bold cursor-pointer">تأكيد الموعد</button>` : `<span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${a.status}</span>`}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="mb-2 flex justify-between items-center">
+                <span class="font-bold text-[#14532d]">سجل الجلسات والإنذارات الأكاديمية (أقل من 2.00)</span>
+                <button id="btnIssueWarn" type="button" class="wf-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold cursor-pointer">+ إصدار إنذار أكاديمي</button>
+              </div>
+              <ul class="space-y-2">${state.advisingSessions.map(s => `<li class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>${s.student} (${s.date}):</strong> ${s.notes}</li>`).join('')}</ul>
+            </div>
           </div>
-          <ul class="space-y-2 text-xs">${state.advisingSessions.map(s => `<li class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>${s.student} (${s.date}):</strong> ${s.notes}</li>`).join('')}</ul>
         `;
       } else if (tab === 'plan') {
         body = `
@@ -1961,6 +2110,50 @@
         state.appeals.push({ id, student: 'أحمد غريب إسماعيل', course: 'CS301 - نظم قواعد البيانات', oldMark: state.grades[0].cw + state.grades[0].final, reason: 'طلب إعادة رصد ومراجعة', status: 'قيد المراجعة' });
         showToast('تم إرسال التظلم لقسم الكنترول', 'success'); renderAll();
       });
+      const aptForm = byId('studentAptForm');
+      if (aptForm) aptForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const slot = document.getElementById('aptSlotSelect').value;
+        const topic = document.getElementById('aptTopicInput').value.trim();
+        state.studentAppointments.unshift({ id: 'APT-' + (201 + state.studentAppointments.length), student: 'أحمد غريب إسماعيل', slot, topic, status: 'بانتظار تأكيد المرشد' }); saveAppState();
+        state.advisingSessions.unshift({ student: 'أحمد غريب إسماعيل', date: slot, notes: 'حجز مقابلة: ' + topic });
+        showToast('تم إرسال طلب حجز المقابلة للمرشد الأكاديمي', 'success');
+        renderAll();
+      });
+      const advReqForm = byId('studentAdvReqForm');
+      if (advReqForm) advReqForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const rType = document.getElementById('advReqType').value;
+        const hrs = Number(document.getElementById('advReqHours').value) || 18;
+        const newId = 'REQ-' + (101 + state.advisingRequests.length);
+        state.advisingRequests.unshift({ id: newId, student: 'أحمد غريب إسماعيل (' + rType + ')', gpa: 3.28, hours: hrs, maxHours: 18, status: 'بانتظار الاعتماد' }); saveAppState();
+        showToast(`تم إرسال الطلب (${newId}) لقسم الإرشاد الأكاديمي`, 'success');
+        renderAll();
+      });
+      const stuCmpForm = byId('studentComplaintForm');
+      if (stuCmpForm) stuCmpForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const category = document.getElementById('stuCmpCat').value;
+        const desc = document.getElementById('stuCmpDesc').value.trim();
+        const id = 'CMP-' + (11 + state.qaComplaints.length);
+        state.qaComplaints.unshift({ id, category, desc, date: '2026-12-02', status: 'مفتوحة', resolution: '-' });
+        showToast(`تم إرسال الشكوى (${id}) لوحدة ضمان الجودة`, 'success');
+        renderAll();
+      });
+      const facRepForm = byId('facReportForm');
+      if (facRepForm) facRepForm.addEventListener('submit', e => {
+        e.preventDefault();
+        state.courseReports.unshift({
+          code: document.getElementById('facRepCode').value.trim(),
+          title: document.getElementById('facRepTitle').value.trim(),
+          passRate: document.getElementById('facRepRate').value.trim(),
+          avgGrade: '78.5',
+          strengths: document.getElementById('facRepStrength').value.trim(),
+          weaknesses: document.getElementById('facRepWeak').value.trim()
+        });
+        showToast('تم إرسال تقرير المقرر لوحدة ضمان الجودة بنجاح', 'success');
+        renderAll();
+      });
       const btnStCert = byId('btnStudentCertReq');
       if (btnStCert) btnStCert.addEventListener('click', () => {
         const id = 'CR-' + (400 + state.saRequests.length);
@@ -2098,6 +2291,15 @@
       scope.querySelectorAll('.btn-approve-lv').forEach(b => {
         b.addEventListener('click', () => { const l = state.leaveRequests.find(x => x.id === b.dataset.lv); l.status = 'معتمد'; showToast('تم اعتماد الإجازة', 'success'); renderAll(); });
       });
+      scope.querySelectorAll('.btn-confirm-apt').forEach(b => b.addEventListener('click', () => {
+        const apt = state.studentAppointments.find(x => x.id === b.dataset.aptId);
+        if (apt) {
+          apt.status = 'مؤكد من المرشد ✓';
+          saveAppState();
+          showToast(`تم تأكيد موعد المقابلة للطالب (${apt.student || 'أحمد غريب'})`, 'success');
+          renderAll();
+        }
+      }));
       const btnPay = byId('btnSendPayroll');
       if (btnPay) btnPay.addEventListener('click', () => { state.payrollSentToFinance = true; showToast('تم إرسال كشف الرواتب للإدارة المالية', 'success'); renderAll(); });
       scope.querySelectorAll('.btn-issue-hrcert').forEach(b => {
@@ -2172,6 +2374,32 @@
       }
     }
 
+    const PERSIST_KEYS = [
+      'isUnmasked','isPublished','financialCleared','payrollSentToFinance',
+      'grades','appeals','auditLog','students','nominees','saRequests','saChangeLog',
+      'coursesCatalog','invoices','feeStructures','refunds','expenses',
+      'employees','leaveRequests','hrEvals','hrCerts',
+      'advisingRequests','advisingSessions','gradAudits',
+      'courseSpecs','qaActions','qaSurveys','examHalls','examSchedule','seatAssignments',
+      'guardians','studentDocs','scholarships','installments','financialReports',
+      'jobVacancies','jobApplicants','empDocs','studyPlanCourses','creditRules',
+      'courseReports','qaComplaints','ssrStatus','studentAppointments'
+    ];
+    function saveAppState() {
+      try {
+        const snap = {};
+        PERSIST_KEYS.forEach(k => { snap[k] = state[k]; });
+        localStorage.setItem('wadi_erp_full_state_v1', JSON.stringify(snap));
+      } catch (err) {}
+    }
+    try {
+      const rawFull = localStorage.getItem('wadi_erp_full_state_v1');
+      if (rawFull) {
+        const parsed = JSON.parse(rawFull);
+        PERSIST_KEYS.forEach(k => { if (parsed[k] !== undefined) state[k] = parsed[k]; });
+      }
+    } catch (err) {}
+
     function renderAll() {
       const loginView = document.getElementById('loginView');
       const ws = document.getElementById('appWorkspace');
@@ -2217,6 +2445,7 @@
       mainEl.innerHTML = roBanner + (map[state.activeModule] || renderControl)();
       bindEvents();
       enforceReadOnlyScope(mainEl);
+      saveAppState();
     }
 
     document.getElementById('loginForm').addEventListener('submit', e => {
