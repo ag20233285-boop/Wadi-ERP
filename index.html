@@ -1478,10 +1478,13 @@
       if (tab === 'invoices') {
         body = `
           <form id="finInvoiceForm" class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 mb-4 flex flex-wrap gap-2 items-center text-xs">
-            <select id="finStudent" required class="px-2.5 py-1.5 rounded border border-slate-300 bg-white flex-1 min-w-[180px]">
-              <option value="">اختر الطالب المقيد...</option>
-              ${state.students.map(s => `<option value="${s.name}">${s.code} — ${s.name}</option>`).join('')}
-            </select>
+            <div class="flex-1 min-w-[200px]">
+              <input id="finStudent" type="text" list="registeredStudentsList" required placeholder="ابحث بكود الطالب (مثال: 20230145) أو الاسم..." class="w-full px-2.5 py-1.5 rounded border border-slate-300 bg-white" />
+              <datalist id="registeredStudentsList">
+                ${state.students.map(s => `<option value="${s.code}">${s.name}</option>`).join('')}
+              </datalist>
+              <div id="finStudentMatch" class="text-[11px] mt-1 font-semibold text-slate-500"></div>
+            </div>
             <input id="finAmount" type="number" required placeholder="المبلغ (ج.م)" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white w-28" />
             <button type="submit" class="wf-btn px-3 py-1.5 rounded-lg bg-[#14532d] text-white font-bold cursor-pointer">+ إصدار فاتورة</button>
           </form>
@@ -2260,12 +2263,27 @@
 
       // Finance
       const finForm = byId('finInvoiceForm');
+      const finStuIn = byId('finStudent');
+      if (finStuIn) finStuIn.addEventListener('input', e => {
+        const q = e.target.value.trim();
+        const badge = document.getElementById('finStudentMatch');
+        if (!badge) return;
+        if (!q) { badge.textContent = ''; return; }
+        const found = state.students.find(s => s.code === q || s.name === q);
+        if (found) {
+          badge.className = 'text-[11px] mt-1 font-semibold text-emerald-700';
+          badge.textContent = `✓ طالب مقيد: ${found.name} (${found.code})`;
+        } else {
+          badge.className = 'text-[11px] mt-1 font-semibold text-rose-600';
+          badge.textContent = '✗ الكود أو الاسم غير مسجل في شؤون الطلاب';
+        }
+      });
       if (finForm) finForm.addEventListener('submit', e => {
         e.preventDefault();
-        const stName = document.getElementById('finStudent').value.trim();
-        const validStudent = state.students.find(s => s.name === stName);
+        const q = document.getElementById('finStudent').value.trim();
+        const validStudent = state.students.find(s => s.code === q || s.name === q);
         if (!validStudent) {
-          showToast('مرفوض: الطالب غير مقيد في سجلات شؤون الطلاب', 'error');
+          showToast('مرفوض: كود أو اسم الطالب غير مسجل في شؤون الطلاب', 'error');
           return;
         }
         const no = 'INV-2026-0' + (state.invoices.length + 1);
